@@ -223,3 +223,13 @@ The estimate is computed using the state prediction, Kalman gain, and the differ
 ## Global EKF
 
 To get a globally accurate estimate of the rover's pose, we use an EKF that fuses GPS and IMU data. The EKF outputs a more accurate, less noisy pose estimate which is then published to the TF tree effectively as the `map->base_link` transform.
+
+## Additional Resources
+
+Kalman Filters and Sensor Fusion:
+
+https://www.youtube.com/watch?v=HCd-leV8OkU <br>
+https://www.youtube.com/watch?v=qCZ2UTgLM_g <br>
+https://www.youtube.com/watch?v=DbE4PMgqp3s <br>
+https://www.mathworks.com/videos/sensor-fusion-part-2-fusing-a-mag-accel-and-gyro-to-estimate-orientation-1569411056638.html <br>
+
