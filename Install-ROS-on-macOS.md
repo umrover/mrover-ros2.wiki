@@ -37,3 +37,6 @@ Optionally you can add the following line to the end of `~/.zshrc` for a shortcu
 `alias mrover="cd ~/ros2_ws/src/mrover && mamba activate ros2_env && source ~/ros2_ws/install/setup.zsh"`
 
 After adding and restarting your shell once, you should now be able to run `mrover` from anywhere to navigate to the repository, activate the virtual environment and source the setup script.
+
+To test your robostock ROS2 install, inside your shell run:
+`ros2 launch mrover simulator.launch.py`
