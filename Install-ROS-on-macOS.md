@@ -14,9 +14,7 @@ Although it is not officially supported, we have had success using RoboStack to 
 ```
 mamba create python=3.11 -n ros2_env
 mamba activate ros2_env
-conda config --env --add channels conda-forge
 conda config --env --add channels robostack-staging
-conda config --env --remove channels defaults
 ```
 8. Now you should see "ros2_env" somewhere in your prompt.
 9. Install needed packages:
