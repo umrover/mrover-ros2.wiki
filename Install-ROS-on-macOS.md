@@ -22,11 +22,10 @@ conda config --env --add channels robostack-staging
 mamba install ros-humble-rviz2 ros-humble-ros-base ros-humble-xacro colcon-common-extensions
 mamba install clangxx ccache ninja cmake pkg-config opencv assimp bullet glfw boost
 ```
-10. Checkout macos branch containing build scripts: `git checkout macos`
-11. Update submodules: `git submodule init && git submodule update`
-12. Build dawn: `CC=/usr/bin/clang CXX=/usr/bin/clang++ ./scripts/build_dawn.sh`
-13. Install Python dependencies: `pip3 install -e ".[dev]"`
-14. `cd ~/ros2_ws/src/mrover` and do `./build.sh`
+10. Update submodules: `git submodule init && git submodule update`
+11. Build dawn: `CC=/usr/bin/clang CXX=/usr/bin/clang++ ./scripts/build_dawn.sh`
+12. Install Python dependencies: `pip3 install -e ".[dev]"`
+13. `cd ~/ros2_ws/src/mrover` and do `./build.sh`
 
 Every time you open a shell, you need to run: `mamba activate ros2_env && source ~/ros2_ws/install/setup.zsh`
 
