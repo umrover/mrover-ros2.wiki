@@ -51,7 +51,7 @@ self.create_subscription(msg_type, topic_name, callback_function, buffer_size)
 ```
 What this effectively does is tell ROS that your node should listen to, or "subscribe" to a ros topic `topic_name` that carries `msg_type` messages, and whenever you receive one, `callback_function` should be called. The callback function headers for `gps_callback` and `imu_callback` have already been provided for you, so make sure to use them when creating the subscribers.
 
-In your callback functions, all you should do for now is print out the data you're receiving (which comes in the form of the `msg` argument to the function), that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+In your callback functions, all you should do for now is print out the data you're receiving (which comes in the form of the `msg` argument to the function), that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html) on writing a Publisher/Subscriber Node.
 
 ### Adding your node to the launch file
 In order to run your node along with the rest of the starter project, you will need to add it to the starter project launch file. Open `starter_project.launch` in the launch folder and uncomment the line declaring a node in the localization section. Notice the syntax for launching a node:
