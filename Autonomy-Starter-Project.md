@@ -12,7 +12,7 @@ FAQ: https://github.com/umrover/mrover-ros/discussions/165
 
 # Getting Started
 
-From `~/catkin_ws/src/mrover`:
+Use the `mrover` command to navigate to `~/ros2_ws/src/mrover`:
 
 Follow the setup instructions [here](./2.-Install-ROS) to setup up the codebase. Note the following folder `./starter_project`, this is where the majority of the work will be done.
 
