@@ -71,11 +71,10 @@ Limited the maximum depth of the ZED 2i to around 10-14 meters (default is 20). 
 
 ## Testing
 
-For off-rover testing a `zed_test.launch` file is provided. Here are sample usages:
+For off-rover testing a `zed_test.launch.py` file is provided. 
 
-`roslaunch mrover zed_test.launch use_builtin_visual_odom:=true`
-
-`roslaunch mrover zed_test.launch use_rtabmap_stereo_odom:=true`
+Usages:
+`ros2 launch mrover zed.launch.py`
 
 Other configurable options: `run_rviz` (Useful for looking at TF tree), `run_dynamic_reconfigure` (useful for configuring tag detection settings), `run_tag_detector`
 
