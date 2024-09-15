@@ -87,4 +87,4 @@ Other configurable options: `run_rviz` (Useful for looking at TF tree), `run_dyn
 - [**OpenCV**](https://opencv.org/): A computer vision library
 - **Point Cloud**: A collection of 3D points that roughly describe a scene
 - **Odometry**: The "pose" of an object, in other words description of where it is in the world (usually position and rotation)
-- **Pixel Space (or Camera Space)**: x and y coordinates of where a pixel is in an image
+- **Pixel Space (or Camera Space)**: x and y coordinates of where a pixel is in an image 
