@@ -39,7 +39,7 @@ Implementing these two functions will require some thought and we will not provi
 
 ### Selecting the Center-most Tag
 
-Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (image width / 2, image height / 2) is smallest. Go ahead and fill in the `Perception::selectTag` function.
+Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to ($\frac{image width}{2}$, $\frac{image height}{2}$) is smallest. Go ahead and fill in the `Perception::selectTag` function.
 
 ### Publishing the Tag
 
