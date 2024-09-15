@@ -45,9 +45,9 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 
 ### Subscribing to Sensor Data
 
-You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects. The python syntax for creating a subscriber looks like this:
+You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rclpy.Subscriber` objects. The python syntax for creating a subscriber looks like this:
 ```py
-rospy.Subscriber(topic_name, msg_type, callback_function)
+self.create_subscription(topic_name, msg_type, callback_function)
 ```
 What this effectively does is tell ROS that your node should listen to, or "subscribe" to a ros topic `topic_name` that carries `msg_type` messages, and whenever you receive one, `callback_function` should be called. The callback function headers for `gps_callback` and `imu_callback` have already been provided for you, so make sure to use them when creating the subscribers.
 
