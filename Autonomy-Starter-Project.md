@@ -55,8 +55,8 @@ In your callback functions, all you should do for now is print out the data you'
 
 ### Adding your node to the launch file
 In order to run your node along with the rest of the starter project, you will need to add it to the starter project launch file. Open `starter_project.launch` in the launch folder and uncomment the line declaring a node in the localization section. Notice the syntax for launching a node:
-```xml
-<node name="localization" pkg="mrover" type="localization.py" />
+```py
+     localization_node
 ```
 As you can see, we are launching a node that we have named "localization", is from the mrover package, and has an executable `localization.py` which is what will actually get run.
 
