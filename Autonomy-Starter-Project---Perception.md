@@ -13,14 +13,15 @@ float32 closenessMetric
 
 Make this a new file called `StarterProjectTag.msg` under the `msg` folder in the `starter_project` directory. There should be no other messages in there yet.
 
-You may be asking now, how do I use this in C++? I just made some text file? The answer is that you have to now add your file to the top of the `AutonomyStarterProject.cmake` file present in the `starter_project` directory. CMake will *automatically* generate the C++ code for this message!
+You may be asking now, how do I use this in C++? I just made some text file? CMake will *automatically* generate the C++ code for this message!
+
+Take a look at:
 
 ```cmake
-add_message_files(
-        FILES
-        StarterProjectTag.msg    <---- add your message here
-)
+list(APPEND MROVER_MESSAGE_FILE_PATHS ${STARTER_PROJ_MESSAGE_PATHS})
 ```
+
+which will tell CMake to generate all of the message files present in the `msg` directory.
 
 Now run `catkin build` in terminal or hit Ctrl-Shift-P in VSCode and run `CMake: Build` to generate the C++ code. (For those interested the source can be see in `~/catkin_ws/devel/.private/mrover/include/mrover/StarterProjectTag.msg`)
 
