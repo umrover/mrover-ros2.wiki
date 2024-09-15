@@ -205,23 +205,12 @@ In `navigation_starter_project.py`
 The navigation class is where the whole state machine comes together. We've already done the hard work of creating the whole state machine now we just need to put it all together. We've already added the DoneState to the state machine, and use a similar pattern for adding the TagSeek and DriveState states to the state machine. 
 
 ## Testing your Work
-Open `starter_project.world` (Ctrl-P to search in VSCode) and find the following snippet:
-
-```xml
-...
-<model name='waypoint_post'>
-      <pose>8.0 2.0 0.5 0 0 4.71239</pose>
-...
-```
-
-Make sure the pose is set the same as the snippet above.
-
-Now open `starter_project.launch` which is in the `mrover/starter_project/autonomy/launch` folder. Make sure the lines declaring a node in the localization and perception sections are uncommented, while the line declaring a node in the navigation section is commented.
+Now open `starter_project.launch` which is in the `mrover/starter_project/autonomy/launch` folder. Make sure the lines declaring a node in the localization, perception, and navigation sections are uncommented.
 
 To run the rover in the simulator:
-1. In your terminal run `roslaunch mrover starter_project.launch` to open the simulator, you should see the rover not moving in Gazebo.
-2. In a new terminal run `rosrun mrover visualizer.py` so you can monitor which state the rover once you start it (you won’t see the visualizer until you run the next step).
-3. In a new terminal run `rosrun mrover navigation_starter_project.py` to start the rover. Watch it move to (5.5, 2) while being in the DriveState, transition to TagSeekState, see the tag, and finally reach the tag and move to the DoneState.
+1. In your terminal run `ros2 launch mrover starter_project.launch.py` to open the simulator, you should see the rover not moving in the simulator.
+2. In a new terminal run `ros2 run mrover visualizer.py` so you can monitor which state the rover once you start it.
+3. In the simulator press `p` to enable physics. Watch the rover move to (8, 2) while being in the DriveState, transition to TagSeekState, see the tag, and finally reach the tag and move to the DoneState.
 
 <img width="194" alt="starter_project_states" src="https://github.com/umrover/mrover-ros/assets/101608185/b4d2a19b-1281-4907-b337-a5979898b4ee">
 
