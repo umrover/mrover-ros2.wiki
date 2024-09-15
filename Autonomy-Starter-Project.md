@@ -23,7 +23,7 @@ Make sure you read the "Overview" of the [perception page](./Perception) before 
 For perception, you will write a ROS node that uses camera data to detect ArUco tags using [OpenCV](https://github.com/opencv/opencv), a popular computer vision library. Navigation will read this data in order to align the rover with it.
 
 ### Inputs
-- Image data: [`ImageConstPtr` messages from image transport](http://wiki.ros.org/image_transport) published to the `camera/left/image` topic
+- Image data: [`ImageConstPtr` messages from image transport](http://wiki.ros.org/image_transport) published to the `zed/left/image` topic
 
 ### Outputs
 - Tag center in camera space, an approximation for rover → tag distance: Custom message published to `tag`
@@ -38,7 +38,7 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 
 ### Inputs
 - GPS data: [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the `/gps/fix` topic
-- IMU data: [Imu messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu/imu_only` topic
+- IMU data: [Imu messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu/data_raw` topic
 
 ### Outputs
 - Rover pose: transform in meters published to TF tree
@@ -54,7 +54,7 @@ What this effectively does is tell ROS that your node should listen to, or "subs
 In your callback functions, all you should do for now is print out the data you're receiving (which comes in the form of the `msg` argument to the function), that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html) on writing a Publisher/Subscriber Node.
 
 ### Adding your node to the launch file
-In order to run your node along with the rest of the starter project, you will need to add it to the starter project launch file. Open `starter_project.launch` in the launch folder and uncomment the line declaring a node in the localization section. Notice the syntax for launching a node:
+In order to run your node along with the rest of the starter project, you will need to add it to the starter project launch file. Open `starter_project.launch.py` in the launch folder and uncomment the line declaring a node in the localization section. Notice the syntax for launching a node:
 ```py
 ...
 localization_node = Node(package="mrover", executable="localization.py", name="localization")
@@ -101,7 +101,7 @@ At the end of each callback function, you will now have either [x,y,z] coordinat
 
 First, we have to update our classes global state. Inside of our Localization class, we can keep track of our rover's pose using the SE3 `self.pose`. For this beginner project, we will go with a simple update policy, where we want to update our global state every time we get any new sensor data. This means we want to update `self.pose` in both callback functions, and in each one we only want to change the data that we know. So in the GPS callback, you will need to set `self.pose` equal to a new SE3 using your new [x, y, z] position and the existing orientation data in `self.pose`. The GPS callback function is called whenever the localization node receives a message on the /gps topic that we subscribed to in the init function. Conversely, in the IMU callback, you need to set `self.pose` equal to a new SE3 with the same position data and your new orientation data.
 
-Once you've done that, you can simply call the `publish_to_tf_tree()` method on your SE3. As the name implies, this will publish your pose to the TF tree. Since this is the pose of the base of the rover relative to the map, you should specify your parent frame as "map" and your child frame as "base_link" (this is the name used for the base of the rover).
+Once you've done that, you can simply call the `publish_to_tf_tree()` method on your SE3. As the name implies, this will publish your pose to the TF tree. Since this is the pose of the base of the rover relative to the map, you should specify your parent frame as "map" and your child frame as "rover_base_link" (this is the name used for the base of the rover).
 
 
 # Navigation
@@ -145,7 +145,7 @@ Once you do that, you're going to want to use the `SE3.from_tf_tree` function in
 `parent_frame`: the parent frame of the desired transform
 `child_frame`: the child frame of the desired transform
 
-Note that the `tf_buffer` has already been created for you and is owned by the Context object which is called `ctx` in the rover class. Once again, since this is the pose of the base of the rover relative to the map, you should specify your parent frame as "map" and your child frame as "base_link" (this is the name used for the base of the rover).
+Note that the `tf_buffer` has already been created for you and is owned by the Context object which is called `ctx` in the rover class. Once again, since this is the pose of the base of the rover relative to the map, you should specify your parent frame as "map" and your child frame as "rover_base_link" (this is the name used for the base of the rover).
 
 2. `send_drive_command(self, twist: Twist)` 
 
@@ -178,7 +178,7 @@ First of all, what is a state? Please read [this page](https://github.com/umrove
 
 See `state.py`
 
-We have also provided a Done State that represents the rover in its "Done State" because we don't want our program to just end when the rover completes, we have a state that essentially just loops and does nothing.
+We have provided a Done State that represents the rover in its "Done State" because we don't want our program to just end when the rover completes, we have a state that essentially just loops and does nothing. We have also provided a Fail State that represents failure to finish the task.
 
 #### Drive State
 
@@ -205,7 +205,7 @@ In `navigation_starter_project.py`
 The navigation class is where the whole state machine comes together. We've already done the hard work of creating the whole state machine now we just need to put it all together. We've already added the DoneState to the state machine, and use a similar pattern for adding the TagSeek and DriveState states to the state machine. 
 
 ## Testing your Work
-Now open `starter_project.launch` which is in the `mrover/starter_project/autonomy/launch` folder. Make sure the lines declaring a node in the localization, perception, and navigation sections are uncommented.
+Now open `starter_project.launch.py` which is in the `mrover/starter_project/autonomy/launch` folder. Make sure the lines declaring a node in the localization, perception, and navigation sections are uncommented.
 
 To run the rover in the simulator:
 1. In your terminal run `ros2 launch mrover starter_project.launch.py` to open the simulator, you should see the rover not moving in the simulator.
