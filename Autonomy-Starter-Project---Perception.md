@@ -23,7 +23,7 @@ list(APPEND MROVER_MESSAGE_FILE_PATHS ${STARTER_PROJ_MESSAGE_PATHS})
 
 which will tell CMake to generate all of the message files present in the `msg` directory.
 
-Now run `catkin build` in terminal or hit Ctrl-Shift-P in VSCode and run `CMake: Build` to generate the C++ code. (For those interested the source can be see in `~/catkin_ws/devel/.private/mrover/include/mrover/StarterProjectTag.msg`)
+Now run `./build.sh` in terminal to build the new message file.
 
 ### Detecting ArUco tags
 
