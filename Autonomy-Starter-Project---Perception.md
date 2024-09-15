@@ -47,13 +47,13 @@ Now that we have our desired tag, it is time to publish it to the proper topic. 
 
 ### Testing your Work
 
-To test your tag detection algorithm run `roslaunch mrover starter_project.launch` to open the simulator. Then run `rostopic echo /tag` to monitor the output of perception. Make sure your node (the code you wrote) is not crashing in the log output!
+To test your tag detection algorithm run `ros2 launch mrover starter_project.launch.py` to open the simulator. Then run `ros2 topic echo /tag` to monitor the output of perception. Make sure your node (the code you wrote) is not crashing in the log output!
 
 ### Debugging
 
-First comment out launching our node in the `starter_project.launch` file. You will instead be launching it from VSCode.
+First comment out launching our node in the `starter_project.launch.py` file. You will instead be launching it from VSCode.
 
-Now run `roslaunch mrover starter_project.launch` in a terminal.
+Now run `ros2 launch mrover starter_project.launch.py` in a terminal.
 
 Then hit Ctrl-Shift-P and run `Cmake: Debug`. Select "Unspecified" if it asks for a kit. Select the starter project program to run (these settings are also on the bottom bar).
 
