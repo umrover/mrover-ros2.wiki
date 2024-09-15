@@ -5,20 +5,22 @@
 One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). We want to make a message that tells Navigation where the tag is. Here is one possible solution:
 
 ```
-int32 tagId
-float32 xTagCenterPixel
-float32 yTagCenterPixel
-float32 closenessMetric
+int32 tag_id
+float32 x_tag_center_pixel
+float32 y_tag_center_pixel
+float32 closeness_metric
 ```
 
 Make this a new file called `StarterProjectTag.msg` under the `msg` folder in the `starter_project` directory. There should be no other messages in there yet.
 
 You may be asking now, how do I use this in C++? I just made some text file? CMake will *automatically* generate the C++ code for this message!
 
-Take a look at:
+In `AutonomyStarterProject.cmake` take a look at:
 
 ```cmake
-list(APPEND MROVER_MESSAGE_FILE_PATHS ${STARTER_PROJ_MESSAGE_PATHS})
+file(GLOB_RECURSE STARTER_PROJ_MESSAGE_PATHS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS 
+        ${CMAKE_CURRENT_LIST_DIR}/msg/*.msg
+)
 ```
 
 which will tell CMake to generate all of the message files present in the `msg` directory.
@@ -33,7 +35,7 @@ You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.
 
 Make sure to also fill in `Perception::getClosenessMetricFromTagCorners` and `Perception::getCenterFromTagCorners`. You should use these in the `Perception::findTagsInImage`.
 
-Implementing these two functions will require some thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `xTagCenterPixel` and `yTagCenterPixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefully! It is worth reading them in `perception.hpp`. For closeness metric, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Consider how you as a human would estimate how far something is from you using your eyes. How would you approximate how far the vehicles in the image below are from you? How do you know they are different distances away? Be creative!
+Implementing these two functions will require some thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `x_tag_center_pixel` and `y_tag_center_pixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefully! It is worth reading them in `perception.hpp`. For closeness metric, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Consider how you as a human would estimate how far something is from you using your eyes. How would you approximate how far the vehicles in the image below are from you? How do you know they are different distances away? Be creative!
 
 ![Cars on a road](https://upload.wikimedia.org/wikipedia/commons/9/9a/Depth_cues_1.png)
 
@@ -55,7 +57,7 @@ First comment out launching our node in the `starter_project.launch.py` file. Yo
 
 Now run `ros2 launch mrover starter_project.launch.py` in a terminal.
 
-Then hit Ctrl-Shift-P and run `Cmake: Debug`. Select "Unspecified" if it asks for a kit. Select the starter project program to run (these settings are also on the bottom bar).
+Then hit Ctrl-Shift-P and run `Cmake: Debug`. Select "Unspecified" if it asks for a kit. Select the starter_project_perception target to run (these settings are also on the bottom bar).
 
 Make sure to set breakpoints in the source code files! They are almost always better than print statements.
 
