@@ -184,7 +184,7 @@ We have also provided a Done State that represents the rover in its "Done State"
 
 In `drive_state.py`
 
-The goal of this state is to drive towards the set point (5.5, 2). We've created the class for you but you will need to implement the `on_loop()` function. We've provided a general outline in the comments of how this function might be structured and have also providing a function `get_drive_command()` imported from `drive.py` that you can use to do some of the math in this step for you. The function should return the state it needs to transition to next.
+The goal of this state is to drive towards the set point (8, 2). We've created the class for you but you will need to implement the `on_loop()` function. We've provided a general outline in the comments of how this function might be structured and have also providing a function `get_drive_command()` imported from `drive.py` that you can use to do some of the math in this step for you. The function should return the state it needs to transition to next.
 
 Hint: Use the functions from context.rover we've already written
 
@@ -192,7 +192,7 @@ Hint: Use the functions from context.rover we've already written
 
 In `tag_seek.py`
 
-The goal of this state is to drive towards the AR tag after arriving at the set point (5.5, 2). We've created the class for you but just like the Drive State you will need to implement the `on_loop()` function. This will be a bit trickier as you don't actually have a pose to drive to you just have the same general measurements regarding angular and distance offsets that you calculated earlier.
+The goal of this state is to drive towards the AR tag after arriving at the set point (8, 2). We've created the class for you but just like the Drive State you will need to implement the `on_loop()` function. This will be a bit trickier as you don't actually have a pose to drive to you just have the same general measurements regarding angular and distance offsets that you calculated earlier.
 
 You can get information about how close the rover is to the tag by using the function `get_fid_data` in context.env. You want the rover to be within a certain distance (`DISTANCE_TOLERANCE`) from the tag, and face the tag within a certain angular distance (`ANUGLAR_TOLERANCE`), to be able to transition to the Done state. We have set these tolerances to be `DISTANCE_TOLERANCE = 0.99`, `ANUGLAR_TOLERANCE = 0.3`. Hint: `get_fid_data()` returns `StarterProjectTag`, this includes information about how close the rover is to the tag and the measurements of where the center of the tag is in our view (x and y).
 
@@ -210,7 +210,7 @@ Open `starter_project.world` (Ctrl-P to search in VSCode) and find the following
 ```xml
 ...
 <model name='waypoint_post'>
-      <pose>5.5 2.0 0.5 0 0 4.71239</pose>
+      <pose>8.0 2.0 0.5 0 0 4.71239</pose>
 ...
 ```
 
