@@ -70,7 +70,7 @@ As you can see, we are launching a node that we have named "localization", is fr
 
 Once this line is uncommented, you should be able to launch the file with
 ```bash
-roslaunch mrover starter_project.launch
+ros2 launch mrover starter_project.launch.py
 ```
 
 
