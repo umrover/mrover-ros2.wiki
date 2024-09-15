@@ -110,7 +110,7 @@ It is often easiest to think in terms of inputs and outputs so here are the inpu
 
 ### General Project Structure
 
-We've created the base structure of the project for you in order to mimic the structure of our current code. We recognize that there are other ways to do this, and probably ways to do the same thing in less code, however we want you to gain an understanding of [smach](http://wiki.ros.org/smach) and the general way we structure code in the navigation subsystem. With that said, here is an outline of each subcomponent of the navigation system and what it is responsible for as well as what you will need to do in each one in order to complete the project. Start by implementing the underlying infrastructure required for the navigation node to be able to properly read its inputs and send its outputs. Then write the logic for each of the two states that you will need for the project.
+We've created the base structure of the project for you in order to mimic the structure of our current code. We recognize that there are other ways to do this, and probably ways to do the same thing in less code, however we want you to gain an understanding of our state machine and the general way we structure code in the navigation subsystem. With that said, here is an outline of each subcomponent of the navigation system and what it is responsible for as well as what you will need to do in each one in order to complete the project. Start by implementing the underlying infrastructure required for the navigation node to be able to properly read its inputs and send its outputs. Then write the logic for each of the two states that you will need for the project.
 
 The files you need to edit are under `mrover/starter_project/autonomy/src/navigation`.
 
@@ -141,7 +141,7 @@ Note that the `tf_buffer` has already been created for you and is owned by the C
 
 2. `send_drive_command(self, twist: Twist)` 
 
-Here we will need to fill in the code so that the function publishes a twist message using the velocity command publisher object that is also already a member of the context (vel_cmd_publisher). This is of type rospy.Publisher so you will need to use the function `publish()` on this publisher. Learn more about this [here](http://wiki.ros.org/rospy/Overview/Publishers%20and%20Subscribers) in section 1.2.
+Here we will need to fill in the code so that the function publishes a twist message using the velocity command publisher object that is also already a member of the context (`vel_cmd_publisher`). This is of type Publisher so you will need to use the function `publish()` on this publisher. If you wish, you can learn more about publishers and subscribers [here](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
 
 3. `send_drive_stop(self)`
 
@@ -159,18 +159,12 @@ This function is the callback function that we have set up for you such that it 
 
 2. `get_fid_data(self) -> Optional[StarterProjectTag]`
 
-This function should return either None or your AR tag position message. It should return None if you don't know where the tag is, or it should return the most recent ROS message regarding the AR tag's position if you do know where the tag is.
+This function should return either `None` or your AR tag position message. It should return `None` if you don't know where the tag is, or it should return the most recent ROS message regarding the AR tag's position if you do know where the tag is.
 HINT: Use the same member variable you just set in your `receive_fid_data` function.
 
 Now we have finished creating the base-level interfaces that we will use to actually write the logic on top! Basically, all of the interaction with the outside world is complete, we now will use the abstractions we've created to code the logic of our state machine. Let's take a look at how we structure single states and build the states that we will need. After that, we will hook our states into the greater state machine and we will have completed the project!
 
-First of all, what is a state? Please read [this page](https://github.com/umrover/mrover-ros/wiki/Navigation#what-is-a-state-machine-and-why-do-we-use-smach) to learn what a state is and checkout [this page](http://wiki.ros.org/smach/Documentation) for full smach documentation.
-
-#### Base state (no TODOs, fully provided)
-
-See `state.py`
-
-We have provided a Base State (the same one that is used in our current competition code) to provide some useful functionality on top of the basic  `smach.State` class. The basic idea is just to make sure that the state machine will terminate properly no matter what if a user presses ctrl-c. The main thing to takeaway from this is just that when you are creating a state in the mrover navigation node, always extend `BaseState` not `smach.State` and always override `evaluate()` rather than `execute()`. 
+First of all, what is a state? Please read [this page](https://github.com/umrover/mrover-ros/wiki/Navigation#What-is-a-State-Machine) to learn what a state is.
 
 #### Done state (no TODOs, fully provided)
 
@@ -182,9 +176,7 @@ We have also provided a Done State that represents the rover in its "Done State"
 
 In `drive_state.py`
 
-The goal of this state is to drive towards the set point (5.5, 2). We've created the class for you but you will need to implement the `evaluate()` function. We've provided a general outline in the comments of how this function might be structured and have also providing a function `get_drive_command()` imported from `drive.py` that you can use to do some of the math in this step for you. The function should return a string "outcome" depending on what state it needs to transition to next.
-
-You will also need to add those outcomes to the `add_outcomes` parameter that is passed to the parent constructor.
+The goal of this state is to drive towards the set point (5.5, 2). We've created the class for you but you will need to implement the `on_loop()` function. We've provided a general outline in the comments of how this function might be structured and have also providing a function `get_drive_command()` imported from `drive.py` that you can use to do some of the math in this step for you. The function should return the state it needs to transition to next.
 
 Hint: Use the functions from context.rover we've already written
 
@@ -192,25 +184,17 @@ Hint: Use the functions from context.rover we've already written
 
 In `tag_seek.py`
 
-The goal of this state is to drive towards the AR tag after arriving at the set point (5.5, 2). We've created the class for you but just like the Drive State you will need to implement the `evaluate()` function. This will be a bit trickier as you don't actually have a pose to drive to you just have the same general measurements regarding angular and distance offsets that you calculated earlier.
+The goal of this state is to drive towards the AR tag after arriving at the set point (5.5, 2). We've created the class for you but just like the Drive State you will need to implement the `on_loop()` function. This will be a bit trickier as you don't actually have a pose to drive to you just have the same general measurements regarding angular and distance offsets that you calculated earlier.
 
-You can get information about how close the rover is to the tag by using the function `get_fid_data` in context.env. You want the rover to be within a certain distance (`DISTANCE_TOLERANCE`) from the tag, and face the tag within a certain angular distance (`ANUGLAR_TOLERANCE`), to be able to transition to the Done state with outcome “success”. We have set these tolerances to be `DISTANCE_TOLERANCE = 0.99`, `ANUGLAR_TOLERANCE = 0.3`. Hint: `get_fid_data()` returns `StarterProjectTag`, this includes information about how close the rover is to the tag and the measurements of where the center of the tag is in our view (x and y).
+You can get information about how close the rover is to the tag by using the function `get_fid_data` in context.env. You want the rover to be within a certain distance (`DISTANCE_TOLERANCE`) from the tag, and face the tag within a certain angular distance (`ANUGLAR_TOLERANCE`), to be able to transition to the Done state. We have set these tolerances to be `DISTANCE_TOLERANCE = 0.99`, `ANUGLAR_TOLERANCE = 0.3`. Hint: `get_fid_data()` returns `StarterProjectTag`, this includes information about how close the rover is to the tag and the measurements of where the center of the tag is in our view (x and y).
 
-If the rover is not within the angular and distance tolerances, create a twist command and change the linear.x value and/or the angular.z value so that the rover becomes within the tolerances. Then send this twist command to the rover and stay in the TagSeekState by returning the outcome “working”.
-
-You will also need to add those outcomes to the add_outcomes parameter that is passed to the parent constructor.
+If the rover is not within the angular and distance tolerances, create a twist command and change the linear.x value and/or the angular.z value so that the rover becomes within the tolerances. Then send this twist command to the rover and stay in the TagSeekState.
 
 #### Navigation class
 
 In `navigation_starter_project.py`
 
 The navigation class is where the whole state machine comes together. We've already done the hard work of creating the whole state machine now we just need to put it all together. We've already added the DoneState to the state machine, and use a similar pattern for adding the TagSeek and DriveState states to the state machine. 
-
-Hint: transitions is a dictionary that maps state outcomes to the actual string of the state that the transition goes to (ex. `"working": "TagSeekState"`).
-
-#### main function
-
-To wrap up the navigation project, init a ROS node called "navigation" in the main function. Learn more about this [here](http://wiki.ros.org/rospy/Overview/Initialization%20and%20Shutdown) in section 1.2.
 
 ## Testing your Work
 Open `starter_project.world` (Ctrl-P to search in VSCode) and find the following snippet:
