@@ -11,6 +11,6 @@
 
 <hr>
 
-**Interface** (subject to change)
+**Interface** (subject to change): Use a [action server](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Cpp.html) to run a closed loop control algorithm, implementing a [nonlinear feedforward plus feedback control law](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf). 
 
 TODO
