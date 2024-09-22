@@ -1,12 +1,26 @@
-- Make the object detector model lighter🪶
-	- The current one is 44.7 MB
-	- Tensor Flow:
-		- [Instructions to do](https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/training.htmlf)
-		- [Model Bank](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md)
-		- The smallest one I found was 9.4 MB
-		- Convert [.tflite to onnx ](https://onnxruntime.ai/docs/tutorials/tf-get-started.html)
-	- YoloV8:
-		- YoloV8n has a size of 6.4 MB
-	- Training Custom Model (Using YOLO)
-		- [Process](https://github.com/ultralytics/ultralytics/issues/6430)
-	- Very small NN [link](https://github.com/pjreddie/darknet)
+**Context**: During the URC competition we must be able to detect two types of objects: mallet and water bottle. These objects will exist at two distinct waypoints during the autonomous mission. For a full context on the auton mission please read the [URC Rules](https://urc.marssociety.org/home/requirements-guidelines), specifically **1.f Autonomous Navigation Mission**.
+
+**Problem**: The majority of the R&D went into the object detector's execution/inference environment, leaving the model left somewhat rudimentary. The current model is a [YOLOv8 small](https://docs.ultralytics.com/models/yolov8/) with fine tuning using our own mallet and water bottle dataset and [RoboFlow](https://roboflow.com/).
+
+**Solution**: Use a smaller, lighter 🪶 model using one of:
+- Tensor Flow:
+     - [Instructions to do](https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/training.htmlf)
+     - [Model Bank](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md)
+     - The smallest one I found was 9.4 MB
+     - Convert [.tflite to onnx ](https://onnxruntime.ai/docs/tutorials/tf-get-started.html)
+- YoloV8:
+     - YoloV8n has a size of 6.4 MB
+- Training Custom Model (Using YOLO)
+     - [Process](https://github.com/ultralytics/ultralytics/issues/6430)
+
+<hr>
+
+**Interface** (subject to change): Use the existing TensorRT framework to execute the model and then publish the objects into the tf tree. Here are some of the tf tags:
+```
+bottle
+mallet
+immediateMallet
+immediateBottle
+```
+	
+	
