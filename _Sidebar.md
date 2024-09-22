@@ -11,7 +11,7 @@
 
 [4. Fundamentals of ROS](4.-Fundamentals-of-ROS)
 
-### [2023/2024 Projects](2024-Projects)
+### [2024/2025 Projects](2024‐2025-Projects)
 
 ### General Tutorials and Resources
 [Command Line & Git](Intro-to-the-Command-Line-and-Git)
