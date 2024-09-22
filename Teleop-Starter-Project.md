@@ -6,7 +6,7 @@ In this tutorial any code that is surrounded by \*asteriks\* is code that you ar
 # Getting Started
 First, checkout the branch that has the starter project code: 
 ```bash
-git checkout main
+git checkout teleop-starter
 ```
 Then checkout a new branch to work on:
 ```bash
@@ -14,16 +14,17 @@ git checkout -b <your initials>/starter-project
 example: git checkout -b tjn/starter-project
 ```
 This will create a new branch so that you will not be changing your master branch in your git repository. You will NOT be pushing this branch, it is just there to keep it separate from your master branch.
+Whenever you checkout a new branch, make modifications to ROS messages, or modify the CMakeList files you need to build the Mrover ROS2 worksapce. To do this, run `./build.sh` in the `mrover` directory. In order to ensure Vue has all the dependencies/libraries it needs installed, go to the `starter_project/teleop/basestation_gui/frontend` folder and run the command `bun install`. If you do not have bun installed, run `curl -fsSL https://bun.sh/install | bash` first. Bun is a package manager and runs Javascript for us, which allows us to run the frontend. 
 To start the project, you will launch it with a launch file much like the main base station GUI. Ensure you're in the `starter_project/teleop` folder:
 ```bash
-/home/<USER>/ros2_ws/src/mrover/starter_project/teleop $ ros2 launch mrover teleop_starter.launch.py
+/home/<USER>/ros2_ws/src/mrover/starter_project/teleop $ ros2 launch mrover teleop_starter_launch.py
 ```
-Then navigate to 127.0.0.1:8080 in your web browser.
+Then navigate to `localhost:8080` in your web browser.
 
 # The Starter Code
 Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
 <br/>
-First let's take a look at launch/teleop_starter.launch.py:
+First let's take a look at launch/teleop_starter_launch.py:
 <br/>
 ``` python
     backend_node = Node(
@@ -213,16 +214,8 @@ float64 right
 ```
 Note that these message files use types according to the ROS message format defined [here](http://wiki.ros.org/msg#Fields).
 <br/>
-Next, we will need to add our message to CMakeLists.txt in the teleop starter folder so that catkin can build our new messages. Add the WheelCmd message to the add_message_files function in the starter project CMakeLists file.
-```cmake
-add_message_files(
-        DIRECTORY
-        ${CMAKE_CURRENT_LIST_DIR}/msg
-        FILES
-        WheelCmd.msg
-)
-```
-Now navigate back to the catkin_ws directory and run `./build.sh` again to add your message to the mrover package. You must run `./build.sh` any time a msg or srv is created or modified!
+
+Now navigate back to the mrover directory and run `./build.sh` again to add your message to the mrover package. You must run `./build.sh` any time a msg or srv is created or modified!
 
 # Transform joystick values to motor outputs
 Currently, our interface can send Vue data and publish to ROS, but what about the other way? Next, we'll create a subscriber to listen to the /wheel_cmd topic and then send that data to Vue through the websocket. Add this code to backend/consumers.py.
@@ -293,9 +286,9 @@ data() {
 ...
 ```
 # Testing your Motor Simulator
-You may have been asking yourself through this starter project "How am I going to test this code?" Well, either use a joystick or hard-coded joystick values to test in DriveControls.vue. In order to test the code, run the teleop_starter.launch.py to launch the frontend and backend:
+You may have been asking yourself through this starter project "How am I going to test this code?" Well, either use a joystick or hard-coded joystick values to test in DriveControls.vue. In order to test the code, run the teleop_starter_launch.py to launch the frontend and backend:
 ```bash
-ros2 launch mrover teleop_starter.launch.py
+ros2 launch mrover teleop_starter_launch.py
 ```
 
 In another terminal, run the `motor_sim.py` script. This creates another ROS node which subscribes to the joystick commands topic and simulates what ESW does (calculates a left and right motor output and publishes to /wheel_cmd).
@@ -307,16 +300,16 @@ OR, you can go further and use the beauty of ROS. You can create a custom Joysti
 
 You can send a Joystick messages by entering:
 ```bash
-rostopic pub /joystick mrover/Joystick '{axes : [0,0,0,0,0,0], buttons: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}'
+ros2 pub /joystick mrover/Joystick '{axes : [0,0,0,0,0,0], buttons: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}'
 ```
-To test if you're receiving WheelCmds, you can also use rostopic, but publish a simple Twist message:
+To test if you're receiving WheelCmds, you can also use ros2 topic, but publish a simple Twist message:
 ```bash
-rostopic pub /joystick_cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0, 0.0, 1.8]''
+ros2 topic pub /joystick_cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0, 0.0, 1.8]''
 ```
-rostopic is a super helpful tool for debugging, the other most important command to know about is rostopic echo. After sending your joystick message run the following command in another terminal:
+ros2 topic pub is a super helpful tool for debugging, the other most important command to know about is ros2 topic echo. After sending your joystick message run the following command in another terminal:
 ```bash
-rostopic echo /wheel_cmd
+ros2 topic echo /wheel_cmd
 ```
-This should display the same values that are displayed on the GUI end of things. You can learn more about rostopic [here](http://wiki.ros.org/rostopic).
+This should display the same values that are displayed on the GUI end of things. You can learn more about ros2 topic [here](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html).
 
 With this, you have finished the teleop starter project and hopefully should feel comfortable writing code that can be used to control the rover. Congratulations!
