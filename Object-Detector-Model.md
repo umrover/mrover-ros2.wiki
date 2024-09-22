@@ -1,1 +1,12 @@
-Object Detector Model
+- Make the object detector model lighter🪶
+	- The current one is 44.7 MB
+	- Tensor Flow:
+		- [Instructions to do](https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/training.htmlf)
+		- [Model Bank](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md)
+		- The smallest one I found was 9.4 MB
+		- Convert [.tflite to onnx ](https://onnxruntime.ai/docs/tutorials/tf-get-started.html)
+	- YoloV8:
+		- YoloV8n has a size of 6.4 MB
+	- Training Custom Model (Using YOLO)
+		- [Process](https://github.com/ultralytics/ultralytics/issues/6430)
+	- Very small NN [link](https://github.com/pjreddie/darknet)
