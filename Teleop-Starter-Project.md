@@ -16,20 +16,27 @@ example: git checkout -b tjn/starter-project
 This will create a new branch so that you will not be changing your master branch in your git repository. You will NOT be pushing this branch, it is just there to keep it separate from your master branch.
 To start the project, you will launch it with a launch file much like the main base station GUI. Ensure you're in the `starter_project/teleop` folder:
 ```bash
-/home/<USER>/catkin_ws/src/mrover/starter_project/teleop $ roslaunch mrover teleop_starter.launch
+/home/<USER>/ros2_ws/src/mrover/starter_project/teleop $ ros2 launch mrover teleop_starter.launch.py
 ```
-Then navigate to 127.0.0.1:8000 in your web browser.
+Then navigate to 127.0.0.1:8080 in your web browser.
 
 # The Starter Code
 Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
 <br/>
-First let's take a look at launch/teleop_starter.launch:
+First let's take a look at launch/teleop_starter.launch.py:
 <br/>
-``` xml
-<launch>
-    <node name="gui_frontend" pkg="mrover" type="gui_starter_frontend.sh" cwd="node"/>
-    <node name="gui_backend" pkg="mrover" type="gui_starter_backend.sh" cwd="node"/>
-</launch>
+``` python
+    backend_node = Node(
+            package="mrover",
+            executable="gui_starter_backend.sh",
+            name="teleop_backend"
+    )
+
+    frontend_node = Node(
+            package="mrover",
+            executable="gui_starter_frontend.sh",
+            name="teleop_frontend"
+    )
 ```
 This runs gui_starter_backend.sh, a bash script which starts the Django app (our GUI). The other bash script starts the Vue.js frontend. Luckily, both applications automatically refresh after you make changes, so you shouldn't have to stop running this launch command when editing code.
 <br/><br/>
@@ -215,7 +222,7 @@ add_message_files(
         WheelCmd.msg
 )
 ```
-Now navigate back to the catkin_ws directory and run `catkin build` again to add your message to the mrover package. You must run `catkin build` any time a msg or srv is created or modified!
+Now navigate back to the catkin_ws directory and run `./build.sh` again to add your message to the mrover package. You must run `./build.sh` any time a msg or srv is created or modified!
 
 # Transform joystick values to motor outputs
 Currently, our interface can send Vue data and publish to ROS, but what about the other way? Next, we'll create a subscriber to listen to the /wheel_cmd topic and then send that data to Vue through the websocket. Add this code to backend/consumers.py.
@@ -286,14 +293,14 @@ data() {
 ...
 ```
 # Testing your Motor Simulator
-You may have been asking yourself through this starter project "How am I going to test this code?" Well, either use a joystick or hard-coded joystick values to test in DriveControls.vue. In order to test the code, run the teleop_starter.launch to launch the frontend and backend:
+You may have been asking yourself through this starter project "How am I going to test this code?" Well, either use a joystick or hard-coded joystick values to test in DriveControls.vue. In order to test the code, run the teleop_starter.launch.py to launch the frontend and backend:
 ```bash
-roslaunch mrover teleop_starter.launch
+ros2 launch mrover teleop_starter.launch.py
 ```
 
 In another terminal, run the `motor_sim.py` script. This creates another ROS node which subscribes to the joystick commands topic and simulates what ESW does (calculates a left and right motor output and publishes to /wheel_cmd).
 ```bash
-rosrun mrover motor_sim.py
+ros2 run mrover motor_sim.py
 ```
 
 OR, you can go further and use the beauty of ROS. You can create a custom Joystick message with axes and buttons and put a subscriber in consumers.py with the callback being the function `send_joystick_twist`. Them, you can use rostopic to publish custom messages. The rostopic command line utility allows us to send our own custom messages to any ros topic using only the terminal.
