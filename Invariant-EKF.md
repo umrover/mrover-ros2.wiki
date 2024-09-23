@@ -20,5 +20,18 @@ I-EKF resources:
 
 ## Goals and steps
 ### Derive measurement and process dynamics models for our system, implement a proof of concept
+We are currently developing a right-invariant EKF algorithm in MATLAB in the `loc/iekf` branch. Our goal is to fuse information from a variety of sensors in the RI-EKF by incorporating their data in the filter's prediction and correction steps.
+
+Sensors used in the prediction step typically don't provide a direct measurement of the rover's pose. Instead, information about the rover's pose can be derived using what we know about physics and kinematics.
+ * gyroscope
+ * accelerometer
+ * horizontal/vertical velocity
+
+Sensors used in the correction step are usually direct measurements of the rover's pose.
+ * RTK position
+ * magnetometer
+ * accelerometer (can provide roll/pitch)
+ * RTK heading/pitch
 
 ### Test in simulation and on rover
+After implementing a proof of concept, we would like to test it using some drive data and in simulation before uploading it onto the real rover.
