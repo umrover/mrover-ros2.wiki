@@ -8,20 +8,26 @@ For these projects, we will be using a Nucleo. If you would like to learn more a
 
 # Installing Cube IDE
 
-Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE-Install-Guide) guide to install Cube IDE.
+Follow [this](https://umrover.github.io/mrover-esw/getting-started/stm32cubeide/#downloading-and-installing) guide to install Cube IDE.
 
 # Create a project
 
-Follow [this](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) guide to create a new project for the Nucleo STM32F303RE.
+Follow [this](https://umrover.github.io/mrover-esw/getting-started/stm32cubeide/#creating-a-new-project) guide to create a new project for the Nucleo STM32G431RB.
 
-# Part 1 - Nucleo LED Starter Project
+# 1 - Nucleo LED Starter Project
 
-Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-LED-Starter-Project) guide for the project.
+The first starter project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://umrover.github.io/mrover-esw/getting-started/starter/led/) guide for the project.
 
-# Part 2 - Nucleo Servo Starter Project
+# 2 - Nucleo Servo Starter Project
 
-Part 2 of the project will use a Nucleo to run a servo. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project) guide for the project.
+## Servo Part 1 - PWM
 
-# Part 3 - Nucleo Accelerometer Starter Project
+This starter project will use a Nucleo to run a servo. Follow [this](https://umrover.github.io/mrover-esw/getting-started/starter/servo/part1-pwm/) guide for the project.
 
-Part 3 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project) guide for the project.
+## Servo Part 2 - CAN
+
+This starter project will send a CAN message to another Nucleo in order to run a servo. Follow [this](https://umrover.github.io/mrover-esw/getting-started/starter/servo/part2-can/) guide for the project.
+
+# 3 - Nucleo Accelerometer Starter Project
+
+Part 3 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://umrover.github.io/mrover-esw/getting-started/starter/accelerometer/) guide for the project.
