@@ -6,8 +6,13 @@
 
 <hr>
 
-**Interface** (subject to change): Use the tf tree to publish the necessary coordinate transform information, and use a custom message type (see below) to tell navigation if a tag exists in the image, and if so, which one.
+**Interface** (subject to change):
+Use the tf tree to publish the necessary coordinate transform information, and use a custom message type (see below) to tell navigation if a tag exists in the image, and if so, which one.
 ```
 bool/uint8 isTag
 uint8 tagNumber
 ```
+This message will then be parsed by navigation to retrieve the location of the tag in the tf tree. Using this information, navigation will then begin traversing to one of the lights using some metric (closest point, closest point to current trajectory, etc.). Using a cache of some kind (grid/map) navigation will then keep track of the lights it has traversed through to prevent it from bouncing between the same points repeatedly.
+
+**First Steps**
+Checkout the `percep/light-detector` branch and begin work!
