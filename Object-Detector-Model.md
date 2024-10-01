@@ -11,6 +11,7 @@ First Step:
 
 Future Research:
 Use a smaller, lighter 🪶 model using one of:
+- **FIND A MODEL THAT ACCEPTS BGRA/Non-Blob format**: we are currently spending more time doing image conversions than actually processing the data.
 - Tensor Flow:
      - [Instructions to do](https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/training.htmlf)
      - [Model Bank](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md)
