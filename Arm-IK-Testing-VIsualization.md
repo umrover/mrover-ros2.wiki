@@ -10,4 +10,14 @@ To create this pointcloud, the perhaps easiest course of action would be to make
 
 One way to do this would be to write all the arm IK math in the `test_ik`, but this would be unnecessarily repeating work that has already been done. Additionally, our goal is to test the existing implementation, not to test a new one that could potentially introduce new and separate bugs! So, we'd like to re-use the existing implementation (currently located in `teleoperation/arm_controller/`).
 
-One approach (perhaps the easiest) would be to command the arm (by sending a message over the `arm_ik` topic) and see if the `ArmController` node is able to move the arm to the given position. Currently, the `ArmController` node reports its status by logging with `RCLCPP_WARN_THROTTLE`, but this is not the most useful thing for another node to receive. Instead, we can create a new publisher in the `ArmController` node that can report the status of the arm.
+One approach (perhaps the easiest) would be to command the arm (by sending a message over the `arm_ik` topic) and see if the `arm_controller` node is able to move the arm to the given position. Currently, the `arm_controller` node reports its status by logging with `RCLCPP_WARN_THROTTLE`, but this is not the most useful thing for another node to receive. Instead, we can create a new publisher in the `arm_controller` node that can report the status of the arm.
+
+So the overall approach would be something along the lines of:
+1. Generate a list of points to test
+2. For each point,
+    1. Send the point to the `arm_controller` node as a target position1.
+    2. Wait for the status the `arm_controller` provides
+    3. Record the outcome as a color-coded point in a pointcloud
+3. Publish the pointcloud so that it can be visualized with rviz
+
+Please note that these ideas are very preliminary and may not be the best course of action! They are certainly subject to change and improvement!
