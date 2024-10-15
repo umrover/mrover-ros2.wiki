@@ -9,6 +9,9 @@
 ## Navigation
 
 * [Arm IK Testing Visualization](Arm-IK-Testing-VIsualization)
+* [Approach Target Base State](Approach-Target-Base-State)
+  * [Second Camera Navigation Integration (LongRangeState)](Second-Camera-Navigation-Integration-(LongRangeState))
+  * [ApproachObjectState](ApproachObjectState)
 * [Obstacle Avoidance](Obstacle-Avoidance)
 * [Adaptive pure pursuit](Adaptive-Pure-Pursuit)
 * [URC vs. CIRC switch](URC-vs.-CIRC-switch)
