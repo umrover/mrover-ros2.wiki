@@ -34,6 +34,7 @@ Future Steps:
 The main goal of these steps are to create an accurate costmap. Previous strategies have led to hallucinated objects. As a result, this project may require many iterations for different cost map types, alongside IRL testing!!.
 
 <hr>
-Points inside of point cloud will be initially relative to the zed's camera frame. However, the occupancy grid will be expressed in global frame with reference to a given waypoint. To transform the points in the ZED camera frame to the occupancy grid use the `SE3Conversions::fromTfTree(*mTfBuffer, "<camera_frame>", "<map frame>");` function.
+
+Points inside of point cloud will be initially relative to the zed's camera frame. However, the occupancy grid will be expressed in global frame with reference to a given waypoint. To transform the points in the ZED camera frame to the occupancy grid use the `SE3Conversions::fromTfTree(TfBuffer, "<camera_frame>", "<map frame>");` function.
 
 Ask an auton lead if you have any questions about this.
