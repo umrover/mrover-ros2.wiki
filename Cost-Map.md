@@ -37,6 +37,6 @@ The main goal of these steps are to create an accurate costmap. Previous strateg
 
 Points inside of point cloud will be initially relative to the zed's camera frame. However, the occupancy grid will be expressed in global frame with reference to a given waypoint. To transform the points in the ZED camera frame to the occupancy grid use the `SE3Conversions::fromTfTree(TfBuffer, "<camera_frame>", "<map frame>");` function.
 
-Furthermore, using a Exponentially Weighted Moving Average (EWMA) filter has been found to help reduce noise in final output.
+Furthermore, using a Exponentially Weighted Moving Average ([EWMA](https://www.geogebra.org/m/tb88mqrm)) filter has been found to help reduce noise in final output.
 
 Ask an auton lead if you have any questions about this.
