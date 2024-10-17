@@ -1,16 +1,18 @@
-**Context**: In the ES mission we must be able to autonomously type on a keyboard. 
+**Context**: During the ES mission we now need to be able to make the rover autonomously type on a keyboard. As this is a new task for this year, we will begin by researching and testing for different letter detection algorithms which could be run to detect letters on individual keys.
 
-**Problem**: Manually aligning with a face on the lander is difficult.
+**Problem**: Detecting individual keys on a keyboard is a non-trivial task. Accordingly, it is perception's job to be able to detect/estimate different keys' locations in the real world. This information could then be passed off to the IK system to move the arm towards a desired location or in a desired direction.
 
-**Solution**: Use the ZED to detect the closest face on the lander. Run a control loop to align the rover heading with the normal of that face.
+**Solution**:
 
-* Downsample the point cloud so it is faster to process
-* Filter out all points which have normal z-components far away from zero, this will remove the ground
-* Run RANSAC to fit a plane to the closest plane on the lander
-* Acquire the normal vector, use closed loop control to align the heading of the rover with the normal
+Rough Steps:
+* Perform research for two different types of OCR
+* Create an implementation for which these two implementations could be tested (Hopefully Done by CDR)
+* Begin to identify strengths and weaknesses of each algorithm
 
 <hr>
 
-**Interface** (subject to change): Use a [action server](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Cpp.html) to run a closed loop control algorithm, implementing a [nonlinear feedforward plus feedback control law](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf). 
+**Interface** (subject to change)
+
+The interface will become more defined within the next week.
 
 TODO
