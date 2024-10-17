@@ -13,7 +13,10 @@ Node: `light_detector`
 Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) (ZED point cloud)
 
 Publishes: Vector of [geometry_msgs/Vector3](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html) (Array of Vector3)
+
+Should Look Something Like this
 `Vector3[] lights`
+
 Rough Steps:
 1. Use [OpenCV Thresholding](https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html) (over either RGB or HSV) to detect the lights in image space
 2. Use [OpenCV Contours](https://docs.opencv.org/4.x/df/d0d/tutorial_find_contours.html) to determine light image space location
