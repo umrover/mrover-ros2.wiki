@@ -14,5 +14,3 @@ Rough Steps:
 **Interface** (subject to change)
 
 The interface will become more defined within the next week.
-
-TODO
