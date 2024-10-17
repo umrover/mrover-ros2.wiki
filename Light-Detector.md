@@ -23,3 +23,4 @@ Rough Steps:
 6. Publish custom light position message to `"light_poses"`
 
 Below is a diagram which shows the perception pipeline:
+![Image](https://raw.githubusercontent.com/jbrhm/Assets/refs/heads/main/LightDetectorPipelineImage.jpg)
