@@ -15,6 +15,7 @@ Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor
 Publishes: Vector of [geometry_msgs/Vector3](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html) (Array of Vector3)
 
 Should Look Something Like this
+
 `Vector3[] lights`
 
 Rough Steps:
