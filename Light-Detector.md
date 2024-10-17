@@ -6,13 +6,18 @@
 
 <hr>
 
-**Interface** (subject to change):
+**Interface** (subject to change)
 
-```
-bool/uint8 isTag
-uint8 tagNumber
-```
-This message will then be parsed by navigation to retrieve the location of the tag in the tf tree. Using this information, navigation will then begin traversing to one of the lights using some metric (closest point, closest point to current trajectory, etc.). Using a cache of some kind (grid/map) navigation will then keep track of the lights it has traversed through to prevent it from bouncing between the same points repeatedly.
+Node: `light_detector`
 
-**First Steps**
-Checkout the `percep/light-detector` branch and begin work!
+Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) (ZED point cloud)
+
+Publishes: Vector of [geometry_msgs/Vector3](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html) (Array of Vector3)
+
+Rough Steps:
+1. Use [OpenCV Thresholding](https://docs.opencv.org/4.x/db/d8e/tutorial_threshold.html) (over either RGB or HSV) to detect the lights in image space
+2. Use [OpenCV Contours](https://docs.opencv.org/4.x/df/d0d/tutorial_find_contours.html) to determine light image space location
+3. Use the ZED's point cloud to find the corresponding 3D point to the center of the detector light
+4. Create a light cache with hit counts (probably using `std::unordered_map`)
+5. Update hit counts as new lights are detected
+6. Publish custom light position message to `"light_poses"`
