@@ -21,3 +21,5 @@ Rough Steps:
 4. Create a light cache with hit counts (probably using `std::unordered_map`)
 5. Update hit counts as new lights are detected
 6. Publish custom light position message to `"light_poses"`
+
+Below is a diagram which shows the perception pipeline:
