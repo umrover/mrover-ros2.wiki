@@ -79,6 +79,12 @@ Open it in your editor, replace ```SERVICE_TYPE``` and ```SERVICE_NAME``` for th
 
 ---
 
-For more info, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal).
+# Extras
+
+For an introduction on Vue, click [here](https://github.com/umrover/mrover-ros2/wiki/Vue-Introduction)
+
+For an introduction on Bootstrap, click [here (not done)]()
+
+For more info, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal)
 
 
