@@ -1,5 +1,3 @@
-# Teleop Quickstart
-
 Once you have completed the installation from the [Install ROS](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS) page, checkout the teleop branch by doing
 
 ```bash
@@ -44,7 +42,7 @@ If you encounter any problems, make sure to check out the [// TO BE LINKED]() an
 
 ## Debugging
 
-Unlike your eecs280 project, print statements aren't exactly going to work here. You can of course use ```console.log()``` when working with the frontend, but to verify the data being sent through the backend, here's how to debug topics and services. 
+Unlike your course project, print statements aren't exactly going to work here. You can of course use ```console.log()``` when working with the frontend, but to verify the data being sent through the backend, here's how to debug topics and services. 
 
 ### Debugging Topics: 
 
