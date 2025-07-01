@@ -62,6 +62,8 @@
 
 [Teleop Quickstart](Teleop-Quick-Start)
 
+[Vue Introduction](Vue-Introduction)
+
 [GUI Style Checking](GUI-Style-Checking)
 
 [Teleop Starter Project](Teleop-Starter-Project)
