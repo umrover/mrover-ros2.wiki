@@ -60,6 +60,8 @@
 #### Teleop
 [Teleop Overview](Teleop-Overview)
 
+[Teleop Quickstart](Teleop-Quick-Start)
+
 [GUI Style Checking](GUI-Style-Checking)
 
 [Teleop Starter Project](Teleop-Starter-Project)
