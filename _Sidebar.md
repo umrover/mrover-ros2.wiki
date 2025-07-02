@@ -62,7 +62,7 @@
 
 [Teleop Quickstart](Teleop-Quick-Start)
 
-[Vue Introduction](Vue-Introduction)
+[Teleop FAQ](Teleop-FAQ)
 
 [GUI Style Checking](GUI-Style-Checking)
 
