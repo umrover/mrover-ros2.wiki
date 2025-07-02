@@ -18,7 +18,7 @@ then
 
 This will install bun, our javascript runtime, and other packages required for the application to run. ```./build.sh``` recompiles the backend code. 
 
-For any errors you might encounter, check out [// TO BE LINKED]() for fixes and questions. 
+For any errors you might encounter, check out [Teleop FAQ](Teleop-FAQ) for fixes and questions. 
 
 Now, you should head to and complete the [teleop starter project](https://github.com/umrover/mrover-ros2/wiki/Teleop-Starter-Project). 
 
@@ -40,7 +40,7 @@ This command launches the simulator, which gets rover coordinates published to t
 
 These aren't the only launch commands, but these two are the ones that we will use most frequently. For more, check out the ```/launch``` directory. 
 
-If you encounter any problems, make sure to check out the [// TO BE LINKED]() and see if an answer there solves your problem. 
+If you encounter any problems, make sure to check out the [Teleop FAQ](Teleop-FAQ) and see if an answer there solves your problem. 
 
 ## Debugging
 
@@ -83,9 +83,9 @@ Open it in your editor, replace ```SERVICE_TYPE``` and ```SERVICE_NAME``` for th
 
 # Extras
 
-For an introduction on Vue, click [here](https://github.com/umrover/mrover-ros2/wiki/Vue-Introduction)
+For an introduction on Vue, click [here](Vue-Introduction)
 
-For an introduction on Bootstrap, click [here (not done)]()
+For an introduction on Bootstrap, click [here](Bootstrap-Introduction)
 
 For more info, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal)
 
