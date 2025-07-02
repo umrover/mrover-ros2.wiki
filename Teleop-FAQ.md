@@ -12,7 +12,7 @@ ImportError: Couldn't import Django. Are you sure it's installed and available o
 
 Enter `mrover` before trying to run basestation
 
-You have not entered the Python virtual environment. Do enter the python venv, enter `mrover` in the shell. This macro runs:
+You have not entered the Python virtual environment. To enter the python venv, enter `mrover` in the shell. This macro runs:
 
 ```bash
 $ cd ~/ros2_ws/src/mrover && source ~/ros2_ws/src/mrover/venv/bin/activate
