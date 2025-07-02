@@ -12,3 +12,17 @@ All information needed for ROS goes through Django. Using this backend, we're ab
 ## Robotic Arm Control/Inverse Kinematics
 Inverse Kinematics, or IK for short, is the mathematical problem of finding a set of joint angles in order to navigate the end effector of the rover's robotic arm to a certain point in space, as well as having it oriented in a specific way in that point in space. We implemented a custom solver and are able to visual the arm's pose using THREE.js, a 3D web browser graphics renderer.
 
+
+# Resources
+
+[Teleop Quickstart](Teleop-Quick-Start)
+
+[Teleop FAQ](Teleop-FAQ)
+
+[Vue Introduction](Vue-Introduction)
+
+[Bootstrap Introduction](Bootstrap-Introduction)
+
+[Teleop Starter Project](Teleop-Starter-Project)
+
+[Sample Vue Component](Sample-Vue-Component)
