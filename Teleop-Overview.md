@@ -1,5 +1,5 @@
 ## What is the role of the Teleoperations team?
-The teloperations (teleop) team is responsible for making the rover's many physical systems easily controllable by a human operator. This is accomplished through a few different systems that the teleop team is responsible for building and maintaining:
+The teleoperations (teleop) team is responsible for making the rover's many physical systems easily controllable by a human operator. This is accomplished through a few different systems that the teleop team is responsible for building and maintaining:
 ## Base Station GUI
 The Base Station GUI is the heads-up display used while the rover is being operated. In the past year this tended to be the system that required the most time and care. The GUI is a webapp developed using Vue.js, and it is our main way of both giving commands to the rover as well as relaying info to the operators. 
 
