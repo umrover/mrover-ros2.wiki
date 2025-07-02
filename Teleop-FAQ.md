@@ -1,4 +1,4 @@
-Before you look any further, remember to checkout `teleop` and run ```./ansible.sh build.yml```, followed by ```./build.sh```. 
+Before you look any further, remember to checkout `teleop` and run ```./ansible.sh teleop.yml```, followed by ```./build.sh```. 
 
 ## Python venv
 
