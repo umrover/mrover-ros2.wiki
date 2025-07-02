@@ -87,6 +87,6 @@ For an introduction on Vue, click [here](Vue-Introduction)
 
 For an introduction on Bootstrap, click [here](Bootstrap-Introduction)
 
-For more info, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal)
+For more info on ROS commands, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal)
 
 
