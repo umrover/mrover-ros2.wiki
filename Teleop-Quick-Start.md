@@ -1,3 +1,5 @@
+## Additional resources: [Vue](Vue-Introduction), [Bootstrap](Bootstrap-Introduction)
+
 Once you have completed the installation from the [Install ROS](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS) page, checkout the teleop branch by doing
 
 ```bash
