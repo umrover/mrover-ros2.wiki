@@ -12,7 +12,6 @@ websocket: `arm`
 - `arm_throttle_cmd`
 - `ee_pos_cmd`
 - `ee_vel_cmd`
-- `joystick_cmd_vel`
 - `controller_cmd_vel`
 - `mast_gimbal_throttle_cmd`
 - `sa_throttle_cmd`
@@ -22,7 +21,6 @@ websocket: `arm`
 - `arm_joint_data`
 
 ### Receiving
-- `joystick`
 - `mast_keyboard`
 - `ra_controller`
 - `ra_mode`
@@ -53,10 +51,16 @@ websocket: `auton`
 
 websocket: `drive`
 
+### Publishing
+- `joystick_cmd_vel`
+
 ### Forwarding
 - `drive_left_controller_data`
 - `drive_right_controller_data`
 - `drive_controller_data`
+
+### Receiving
+- `joystick`
 
 ---
 
