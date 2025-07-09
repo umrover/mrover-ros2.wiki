@@ -4,7 +4,6 @@ Consumers handle communication to ROS2 topics and services, as well as frontend 
 
 
 ## ArmConsumer
-`node_name = teleop_arm`
 
 websocket: `arm`
 
@@ -31,7 +30,6 @@ websocket: `arm`
 
 
 ## AutonConsumer
-`node_name = teleop_auton`
 
 websocket: `auton`
 
@@ -47,7 +45,6 @@ websocket: `auton`
 
 
 ## DriveConsumer
-`node_name = teleop_drive`
 
 websocket: `drive`
 
@@ -66,7 +63,6 @@ websocket: `drive`
 
 
 ## NavConsumer
-`node_name = teleop_nav`
 
 websocket: `nav`
 
@@ -80,7 +76,6 @@ websocket: `nav`
 
 
 ## ScienceConsumer
-`node_name = teleop_science`
 
 websocket: `science`
 
@@ -116,7 +111,6 @@ websocket: `science`
 
 
 ## WaypointsConsumer
-`node_name = teleop_waypoints`
 
 websocket: `waypoints`
 
