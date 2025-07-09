@@ -81,24 +81,24 @@ websocket: `nav`
 websocket: `science`
 
 ### Forwarding
-- `/led`
-- `/science_thermistors`
-- `/science_heater_state`
-- `/science_oxygen_data`
-- `/science_methane_data`
-- `/science_uv_data`
-- `/science_temperature_data`
-- `/science_humidity_data`
-- `/sa_controller_state`
-- `/sa_gear_diff_position`
+- `led`
+- `science_thermistors`
+- `science_heater_state`
+- `science_oxygen_data`
+- `science_methane_data`
+- `science_uv_data`
+- `science_temperature_data`
+- `science_humidity_data`
+- `sa_controller_state`
+- `sa_gear_diff_position`
 
 ### Services
-- `/science_change_heater_auto_shutoff_state`
-- `/sa_enable_limit_switch_sensor_actuator`
-- `/sa_gear_diff_set_position`
-- `/science_enable_heater_<name>` (one per `name` in `heater_names`)
-- `/science_enable_white_led_a`
-- `/science_enable_white_led_b`
+- `science_change_heater_auto_shutoff_state`
+- `sa_enable_limit_switch_sensor_actuator`
+- `sa_gear_diff_set_position`
+- `science_enable_heater_<name>` (one per `name` in `heater_names`)
+- `science_enable_white_led_a`
+- `science_enable_white_led_b`
 
 ### Receiving
 - `heater_enable`
