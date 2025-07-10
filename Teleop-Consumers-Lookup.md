@@ -61,7 +61,7 @@ SATask
 │   └── IMUCalibration
 ├── ControllerDataTable
 ├── SAArmControls
-├── HexHub ! (fucking dogshit)
+├── HexHub ! (very bad)
 └── LSActuator ! (maybe rethink)
 
 Unused:
