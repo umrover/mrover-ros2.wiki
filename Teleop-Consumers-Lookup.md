@@ -1,7 +1,113 @@
-Here you can search for a topic or service and find the corresponding consumer
-
 Consumers handle communication to ROS2 topics and services, as well as frontend websockets
 
+With the 25' school year, we have switched from one main consumers.py file to multiple consumers to increase the bandwidth and reduce latency to the frontend. 
+
+Each consumer corresponds to a core function of the rover, such as the robotic arm, autonomous navigation, etc. 
+
+---
+
+`!` = warning, red squiggle
+
+```
+AutonTask
+├── OdometryReading !
+│   ├── FlightAltitudeIndicator !
+│   └── IMUCalibration
+├── CameraFeed !
+├── AutonRoverMap !
+├── AutonWaypointEditor !
+│   ├── AutonWaypointItem !
+│   ├── AutonModeCheckbox
+│   ├── BasicCheckbox
+│   ├── VelocityReading
+│   └── AutonWaypointStore !
+├── DriveControls
+├── MastGimbalControls
+└── ControllerDataTable
+
+CameraView
+├── ToggleButton
+└── CameraFeed !
+
+DMESTask !
+├── BasicRoverMap !
+├── BasicWaypointEditor !
+│   └── BasicWaypointItem
+├── DriveControls
+├── ArmControls
+├── Rover3D ! (separate back out to a js file, then @ts-ignore)
+├── ControllerDataTable
+└── MastGimbalControls
+
+ISHTask
+├── SelectSite ! (no warning but written like shit)
+├── NinhydrinBenedict
+├── CameraFeed !
+├── ToggleButton
+├── AutoShutdown
+│   └── ToggleButton
+├── SensorData ! (mess)
+└── WhiteLEDs
+
+SATask
+├── BasicRoverMap !
+├── SoilData ! (this component does nothing??)
+├── BasicWaypointEditor !
+│   └── BasicWaypointItem
+├── DriveControls
+├── MastGimbalControls
+├── OdometryReading !
+│   ├── FlightAltitudeIndicator !
+│   └── IMUCalibration
+├── ControllerDataTable
+├── SAArmControls
+├── HexHub ! (fucking dogshit)
+└── LSActuator ! (maybe rethink)
+
+Unused:
+CacheControls
+CalibrationCheckbox
+
+Pano not implemented
+
+```
+
+
+
+---
+
+# Websocket Usage per Mission
+Check which websockets a certain mission uses
+
+### Auton
+- `auton`
+- `drive`
+- `nav`
+- `science`
+- `waypoints`
+
+### DM/ES
+- `arm`
+- `drive`
+- `mast`
+- `nav`
+- `waypoints`
+
+### ISH
+- `science`
+
+### SA
+- `arm`
+- `mast`
+- `nav`
+- `science`
+- `waypoints`
+
+
+---
+
+# Topic and Service consumer lookup
+Check below to see which consumer handles a topic or service
 
 ## ArmConsumer
 
@@ -12,7 +118,6 @@ websocket: `arm`
 - `ee_pos_cmd`
 - `ee_vel_cmd`
 - `controller_cmd_vel`
-- `mast_gimbal_throttle_cmd`
 - `sa_throttle_cmd`
 
 ### Forwarding
@@ -20,7 +125,6 @@ websocket: `arm`
 - `arm_joint_data`
 
 ### Receiving
-- `mast_keyboard`
 - `ra_controller`
 - `ra_mode`
 - `sa_controller`
@@ -58,6 +162,19 @@ websocket: `drive`
 
 ### Receiving
 - `joystick`
+
+---
+
+
+## MastConsumer
+
+websocket: `mast`
+
+### Publishing
+- `mast_gimbal_throttle_cmd`
+
+### Receiving
+- `mast_keyboard`
 
 ---
 
