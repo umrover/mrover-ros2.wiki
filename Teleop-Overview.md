@@ -21,7 +21,7 @@ Inverse Kinematics, or IK for short, is the mathematical problem of finding a se
 
 [Vue Introduction](Vue-Introduction)
 
-[Bootstrap Introduction](Bootstrap-Introduction)
+[Tailwind Introduction](Tailwind-Introduction)
 
 [Consumers Lookup](Teleop-Consumers-Lookup)
 
