@@ -1,4 +1,4 @@
-## Additional resources: [Vue](Vue-Introduction), [Bootstrap](Bootstrap-Introduction)
+## Additional resources: [Vue](Vue-Introduction), [Tailwind](Tailwind-Introduction)
 
 Once you have completed the installation from the [Install ROS](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS) page, checkout the teleop branch by doing
 
@@ -91,7 +91,7 @@ Open it in your editor, replace ```SERVICE_TYPE``` and ```SERVICE_NAME``` for th
 
 For an introduction on Vue, click [here](Vue-Introduction)
 
-For an introduction on Bootstrap, click [here](Bootstrap-Introduction)
+For an introduction on Tailwind, click [here](Tailwind-Introduction)
 
 For more info on ROS commands, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal)
 
