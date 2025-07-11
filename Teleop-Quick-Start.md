@@ -20,7 +20,7 @@ This will install bun, our javascript runtime, and other packages required for t
 
 For any errors you might encounter, check out [Teleop FAQ](Teleop-FAQ) for fixes and questions. 
 
-Make sure to set up your editor. We recommend VSCode, as does most of the EECS classes you will take. Be sure to install the Python, Vue, and Prettier extensions, and enable Auto Save. Prettier will help you format your code every time you save (Ctrl-S). 
+Make sure to set up your editor. We recommend VSCode, as does most of the EECS classes you will take. Be sure to install the Python, Vue, TailwindCSS Intellisense, and Prettier extensions, then enable Auto Save. Prettier will help you format your code every time you save (Ctrl-S). 
 
 Now, you should head to and complete the [teleop starter project](https://github.com/umrover/mrover-ros2/wiki/Teleop-Starter-Project). 
 
