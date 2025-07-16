@@ -1,4 +1,5 @@
 Welcome to the MRover wiki! This is the primary source of documentation and tutorials for MRover Software. Check out the right sidebar for specific information!
+<img width="1335" height="905" alt="image" src="https://github.com/user-attachments/assets/8a36c067-9e8d-48b0-a65b-120583c2eefd" />
 
 ![20220603_080304](https://user-images.githubusercontent.com/10037572/188723433-21ef7d4c-9f5f-47fb-96da-323b737878c8.jpg)
 
