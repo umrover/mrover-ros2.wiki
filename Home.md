@@ -1,8 +1,6 @@
 Welcome to the MRover wiki! This is the primary source of documentation and tutorials for MRover Software. Check out the right sidebar for specific information!
 <img width="1335" height="550" alt="image" src="https://github.com/user-attachments/assets/8a36c067-9e8d-48b0-a65b-120583c2eefd" />
 
-![20220603_080304](https://user-images.githubusercontent.com/10037572/188723433-21ef7d4c-9f5f-47fb-96da-323b737878c8.jpg)
-
 If you've recently joined, make sure you have access to the Google Drive and Slack (ask a lead if you don't).
 
 If you notice any part of this wiki being out-of-date, conflicting with something else, or just unclear, please let a lead know or open an issue with the documentation label. 
@@ -17,10 +15,10 @@ If you notice any part of this wiki being out-of-date, conflicting with somethin
 
 ## Contact
 
-Reach out to software leadership at [rover-software-team@umich.edu](mailto:rover-software-team@umich.edu).
+Reach out to software leadership at [umroverperception@gmail.com](mailto:umroverperception@gmail.com).
 
 ## Inclusivity
 
-MRover, and specifically the Software Branch, is committed to creating an environment in which all members are comfortable. Any student at UMich should be able to join the Software Branch, put in the work, and feel included as a valued member. A culture of inclusivity will lead to Software members being able to contribute their best work and get the most out of their experience.
+MRover, and specifically the Software Branch, is committed to creating an environment in which all members are comfortable. Any student at UMich should be able to join the Software Branch, put in the work, and feel included as a valued member. A culture of inclusivity will allow Software members to contribute their best work and get the most out of their experience.
 
-All MRover Software members, from leads to returners to new members, are responsible for contributing to and maintaining a welcoming and collaborative environment. If you as an individual have any concerns at any time, please tell a lead. You can also reach out to Ben Houle, the Vice President, or another EBoard member.
+All MRover Software members, from leads to returners to new members, are responsible for contributing to and maintaining a welcoming and collaborative environment. If you as an individual have any concerns at any time, please tell a lead. You can also reach out to Caden Burkhardt, the Vice President, or another EBoard member.
