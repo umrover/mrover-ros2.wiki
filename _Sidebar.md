@@ -26,10 +26,6 @@
 
 #### Dev-Ops
 
-[Setting up the Jetson](Setting-up-the-Jetson)
-
-[Setting up the Base Station](Setting-up-the-base-station)
-
 [Updating CI](Updating-CI)
 
 [Catkin Build Settings](Catkin-Build-Settings)
