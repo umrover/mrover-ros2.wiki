@@ -17,7 +17,7 @@ Transformation from camera frame to rover base frame in C++
 
 ## Python (General) 
 * Keep logic associated with objects as much as possible. Sometimes this means making use of `@classmethod` or `@staticmethod`. Do not write stuff like `utils.py` with completely random helper functions. 
-* Classes that are essentially data storage containers should be `@dataclass`. In general prefer to make classes data storage containers and do complex initialization logic with static factory methods instead of relying on `__init__`
+* Classes that are essentially data storage containers should be `@dataclass`. In general prefer to make classes data storage containers and do complex initialization logic with static factory methods instead of relying on `__init__`. For those familiar with C and C++, this should be most similar to C style programming.
 
 ## Contributing to `mrover-ros`
-If you are making a change/working on a ticket, please do NOT fork the `mrover-ros` repository. Merging in forked commits can lead to history rewriting and a lot of headaches when trying to clean up or revert any potential issues. Instead, as described in the workflow tutorials, checkout a new branch, and use the format `<initials or github username>/<feature or change name>` when naming the branch. Doing this method will make merging in changes from `main` easier, and avoid rebasing.
+If you are making a change/working on a ticket, please do NOT fork the `mrover-ros2` repository. Merging in forked commits can lead to history rewriting and a lot of headaches when trying to clean up or revert any potential issues. Instead, as described in the workflow tutorials, checkout a new branch, and use the format `<initials or github username>/<feature or change name>` when naming the branch. Doing this method will make merging in changes from `main` easier, and avoid rebasing.
