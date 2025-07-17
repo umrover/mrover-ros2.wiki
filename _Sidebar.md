@@ -22,8 +22,6 @@
 
 [Contributing to the Wiki](Contributing-to-the-Wiki)
 
-### [Rover Operating Manual](Rover-Operating-Manual)
-
 ### Subteam-Specific Documentation
 
 #### Dev-Ops
