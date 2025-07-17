@@ -14,7 +14,7 @@
 ### [2025/2026 Projects](2025‐2026-Projects)
 
 ### General Tutorials and Resources
-[Command Line & Git](Intro-to-the-Command-Line-and-Git)
+[Git](Git)
 
 [Best Practices](Best-Practices)
 
