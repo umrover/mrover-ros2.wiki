@@ -16,6 +16,7 @@ Run `./style.sh` in the top-level directory. `./style.sh --fix` will attempt to 
 - Prefer using an explicit struct instead of `std::pair` or `std::tuple`
 - Use [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding) when possible (e.g. iterating named map, unpacking a `std::pair`, ...)
 - Avoid `std::bind`, use an explicit lambda
+- Prefer PascalCase for things like classes and camelCase for things like member variables. **This is tested by the CI.**
 
 ### Python
 - Currently `black` and `mypy` are used. **This is tested by the CI.**
@@ -23,6 +24,7 @@ Run `./style.sh` in the top-level directory. `./style.sh --fix` will attempt to 
 - Black is an autoformating tool that will control the format of your code
 - MyPy is a static type analysis tool that will make sure you don't violate type hinted functions
 - Document your code! Use the reST standard specifically
+- Prefer snake_case for regular python classes, functions, and variables and UPPER_CASE for constants
 
 Here is a good concrete example:
 ```python
