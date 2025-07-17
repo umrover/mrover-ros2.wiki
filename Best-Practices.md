@@ -11,8 +11,9 @@ Transformation from camera frame to rover base frame in C++
 `SE3 cameraToBase(...)`
 
 ## Logging
-* Use [`ROS_INFO`, `ROS_WARN`, `ROS_ERROR`](http://wiki.ros.org/roscpp/Overview/Logging) etc. to print information to console for roscpp.
-* Use [`rospy.loginfo`, `rospy.logwarn`, `rospy.logerr`](http://wiki.ros.org/rospy/Overview/Logging) etc. to print information to console for rospy.
+* Use `RCLCPP_INFO()`, `RCLCPP_WARN()`, `RCLCPP_ERROR()` etc. to print information to console for rclcpp.
+* Use `get_logger().info()`, `get_logger().warn()`, `get_logger().error()` etc. to print information to console for rclpy.
+* More information about logging can be found [here](https://docs.ros.org/en/foxy/Concepts/About-Logging.html)
 
 ## Python (General) 
 * Keep logic associated with objects as much as possible. Sometimes this means making use of `@classmethod` or `@staticmethod`. Do not write stuff like `utils.py` with completely random helper functions. 
