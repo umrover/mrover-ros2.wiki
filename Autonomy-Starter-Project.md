@@ -26,7 +26,9 @@ For perception, you will write a ROS node that uses camera data to detect ArUco 
 - Image data: `ImageConstPtr` messages via the [`image_transport`](http://wiki.ros.org/image_transport) package published to the `zed/left/image` topic
 
 ### Outputs
-- Tag center in camera space, an approximation for rover → tag distance: Custom message published to `tag`
+- Custom message published to `tag` topic with:
+    - Tag center location in camera space
+    - An approximation for rover to tag distance
 
 Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perception) for the implementation! You will notice a common theme on MRover is breaking down problems into inputs and outputs then providing more details on specifics in separate locations.
 
