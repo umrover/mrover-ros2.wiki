@@ -23,7 +23,7 @@ Make sure you read the "Overview" of the [perception page](./Perception) before 
 For perception, you will write a ROS node that uses camera data to detect ArUco tags using [OpenCV](https://github.com/opencv/opencv), a popular computer vision library. Navigation will read this data in order to align the rover with it.
 
 ### Inputs
-- Image data: [ImageConstPtr messages from `image_transport`](http://wiki.ros.org/image_transport) published to the `zed/left/image` topic
+- Image data: `ImageConstPtr` messages via the [`image_transport`](http://wiki.ros.org/image_transport) package published to the `zed/left/image` topic
 
 ### Outputs
 - Tag center in camera space, an approximation for rover → tag distance: Custom message published to `tag`
