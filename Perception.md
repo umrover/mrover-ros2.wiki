@@ -1,4 +1,4 @@
-## ArUco Markers
+# ArUco Markers
 
 ### Problem
 
@@ -23,7 +23,7 @@ Update Loop:
 4) Publish all tags to the TF tree that have been seen enough times. Importantly this time they will be relative to the map frame not the rover.
 5) Draw the detected markers onto an image and then publish it
 
-## Object Detection
+# Object Detection
 
 ### Problem
 
@@ -49,7 +49,7 @@ Update Loop:
 3) Decrement the hit counter of the object is not seen. If the hit count is below a certain threshold then stop publishing the object's location.
 5) Draw the objects bounding box onto the image and then publish it.
 
-## Cost Map
+# Cost Map
 
 ### Problem
 
@@ -71,19 +71,19 @@ We take in a pointcloud from the ZED and filter out points that may throw off ou
 6) After marking cost, split each bin up into 4 smaller bins and mark a one bin buffer around any high-cost bins as a special dilated cost value (splitting up for finer detail)
 7) Publish the final cost map, then repeat for the next frame
 
-## Visual Odometry
+# Visual Odometry
 
 Visual Odometry is a method of determining where we are by tracking unique features across multiple camera frames.
 
 We have the option of using the [Zed built-in tracking](https://www.stereolabs.com/docs/positional-tracking/) or [rtabmap](http://wiki.ros.org/rtabmap_ros) stereo odometry. We have found that both are high quality but the Zed built-in tracking runs at a higher refresh rate at the cost of being more of a black box.
 
-## Nodelet Design
+# Nodelet Design
 
 Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers (zero-copy) which is ~50x faster.
 
 One important note is that this message now needs to be thread safe. For this reason a new point cloud message is made every update by the point cloud publisher thread (instead of reusing the same one).
 
-## Best ZED Settings
+# Best ZED Settings
 
 At least 720p is recommended. Anything lower will not work at long ranges. We also try to hit at least 15 Hz so information propagates fast enough to navigation. The ZED has four quality modes that increase in quality in exchange for more resources. They are (from lowest to highest quality): PERFORMANCE, QUALITY, ULTRA, and NEURAL.
 
@@ -93,7 +93,7 @@ We limit the maximum depth of the ZED 2i to around 10-14 meters (the default is 
 ***
 
 
-## Testing
+# Testing
 
 For off-rover testing a `zed_test.launch.py` file is provided. If you would like to run the entire perception stack, you may use the `perception.launch.py` file.
 
@@ -102,7 +102,7 @@ Usages:
 
 Other configurable options: `run_rviz` (Useful for looking at TF tree), `run_dynamic_reconfigure` (useful for configuring tag detection settings), `run_tag_detector`
 
-## Glossary
+# Glossary
 
 - **ArUco**: Special pattern of black and white blocks that encode a number. Often times called markers/tags/targets
 - **Stereo Camera**: A camera that uses [stereo matching](https://web.eecs.umich.edu/~fouhey/teaching/EECS442_W22/slides/stereo.pdf) to produce point clouds
