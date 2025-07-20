@@ -10,7 +10,6 @@ If you notice any part of this wiki being out-of-date, conflicting with somethin
 * [Run the autonomy system](Autonomy-Quick-Start)
 * [Autonomy starter project](Autonomy-Starter-Project)
 * [ESW starter project](ESW-Starter-Project)
-* [Run the rover](Setting-up-Rover-for-Testing)
 
 ## Contact
 
