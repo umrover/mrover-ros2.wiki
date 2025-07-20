@@ -11,9 +11,8 @@ ISH is iterating their system, and want to use different components, which we ha
 ## Solution
 * Develop STM32 software (firmware) using the CubeIDE in C
 * The firmware should be able to receive CAN messages and process them
-* The CAN messages should be consistent with whatever the corresponding ROS program is sending (see the [Science ROS project](https://github.com/umrover/mrover-ros/wiki/Science-Controller-ROS))
 * The CAN messages interface should be defined 
-* The firmware should be able to communicate with sensors, LEDs, and servos (hardware specifics are defined by ISH)
+* The firmware should be able to communicate with sensors, LEDs, and heaters (hardware specifics are defined by ISH)
 
 ## Interfaces
 * For sensors: STM32 chip should read in and update values constantly, and send them to the Jetson when requested via CAN
