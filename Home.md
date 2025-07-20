@@ -6,7 +6,6 @@ If you've recently joined, make sure you have access to the Google Drive and Sla
 If you notice any part of this wiki being out-of-date, conflicting with something else, or just unclear, please let a lead know or open an issue with the documentation label. 
 
 ## Important Links
-* Check out the workflow intro: https://github.com/umrover/workflow-intros
 * [I want to jump in!](2.-Install-ROS)
 * [Run the autonomy system](Autonomy-Quick-Start)
 * [Autonomy starter project](Autonomy-Starter-Project)
