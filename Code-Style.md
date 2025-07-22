@@ -36,26 +36,3 @@ def pos_distance_to(self, p: SE3) -> float:
     """
     return np.linalg.norm(p.position_vector() - self.position_vector())
 ```
-
-### Vue.js
-- The tools that we use for style checking and formatting with VueJS are `eslint` and `prettier`.
-    - `eslint` is a style checking tool that enforces good style for the actual text of the code in order to make it as maintainable as possible
-    - `prettier` is a tool to format our code to be more readable
-    - Both tools should be installed automatically with yarn when you run the GUI, but if they do not work, you can run the `mrover/src/teleop/gui/gui_install.sh` bash script to ensure that they will be installed
-    - To run them, inside of the `mrover/src/teleop/gui/` directory you can run the following
-    commands:
-    ``` bash
-    yarn run lint         # To check and fix ESLint issues (ESLint only autofixes certain issues)
-    yarn run lint-check   # To check but not fix ESLint issues
-    yarn run format       # To check and autoformat with prettier
-    yarn run format-check # To check if files are prettier formatted
-    ```
-- It is highly reccomended that you install the [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and [Prettier-ESLint](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) VSCode extensions if VSCode is your editor of choice
-    - The ESLint plugin will automatically display ESLint style errors in your code and link you to the rules it is trying to enforce: 
-![image](https://user-images.githubusercontent.com/71604997/216422873-cd14f01d-fd16-4530-a1fd-2a6ebee8e82e.png)
-    - The Prettier ESLint plugin will automatically format the code with the Prettier formatting style as well as autofix all of the ESLint issue that it can fix.
-    - You can use the Prettier-ESLint plugin by:
-        - Right clicking anywhere in your file and selecting `Format Document With...`  
-        ![image](https://user-images.githubusercontent.com/71604997/216422026-071a9eac-699b-49cd-bbf4-1e6d0580b540.png)
-        - And selecting `Prettier ESLint` from the menu that pops up  
-        ![image](https://user-images.githubusercontent.com/71604997/216421527-fe5985bf-53fa-4737-a5ec-89d4df0b699f.png)
