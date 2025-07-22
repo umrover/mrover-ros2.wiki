@@ -23,7 +23,7 @@ file(GLOB_RECURSE STARTER_PROJ_MESSAGE_PATHS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR
 )
 ```
 
-which will tell CMake to generate all of the message files present in the `msg` directory.
+which will tell CMake to generate all of the necessary files to be able to use each custom message in the `msg` directory.
 
 Now run `./build.sh` in terminal to build the new message file.
 
