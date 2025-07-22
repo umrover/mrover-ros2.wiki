@@ -2,7 +2,7 @@
 
 ### Creating a Custom Tag Message
 
-One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). We want to make a message that tells Navigation where the tag is. Here is one possible solution:
+One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). ROS has a large amount of predefined message types that it uses, but it also gives you the ability to create your own message types. We want to make a custom message that tells Navigation where the ArUco tag is. Here is one possible solution:
 
 ```
 int32 tag_id
