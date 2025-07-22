@@ -27,6 +27,12 @@ which will tell CMake to generate all of the necessary files to be able to use e
 
 Now run `./build.sh` in terminal to build the new message file.
 
+### Some ROS Syntax
+
+Take a look at the constructor `Perception::Perception`. For any of the functions below to work, we first need an image to process. This is where the subscriber comes in. A subscriber simply takes in a message of a specific type and directs in to a callback function (`imageCallback` in our case) for processing. 
+
+Similarly, uncomment the line starting with `mTagPublisher`. After we're done processing an image, we need to hand it off to ROS so other nodes can get the data. A publisher takes care of this by publishing a message of a specific type to some topic. If the topic doesn't exist, ROS will create it for you!
+
 ### Detecting ArUco tags
 
 Direct your attention to the `Perception::findTagsInImage` function. Our first task will be to extract the ArUco tags from the `image` parameter and place them into the `tags` output vector.
