@@ -29,7 +29,7 @@ Now run `./build.sh` in terminal to build the new message file.
 
 ### Some ROS Syntax
 
-Take a look at the constructor `Perception::Perception`. For any of the functions below to work, we first need an image to process. This is where the subscriber comes in. A subscriber simply takes in a message of a specific type and directs the data to a callback function (`imageCallback` in our case) for processing. 
+Take a look at the constructor `Perception::Perception`. For any of the functions below to work, we first need an image to process. This is where the subscriber comes in. A subscriber simply takes in a message of a specific type and directs the data to a callback function (`imageCallback` in our case) for processing. The [lambda](https://en.cppreference.com/w/cpp/language/lambda.html) syntax may look confusing, but all it's doing is taking in a message of a certain type and calling our callback function, passing the message as an arument.
 
 Similarly, uncomment the line starting with `mTagPublisher`. After we're done processing an image, we need to hand it off to ROS so other nodes can use our newly processed data. A publisher takes care of this by publishing a message of a specific type to some topic. If the topic doesn't exist, ROS will create it for you!
 
