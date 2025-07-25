@@ -11,7 +11,7 @@ float32 y_tag_center_pixel
 float32 closeness_metric
 ```
 
-Take a look at this a file called `StarterProjectTag.msg` under the `msg` folder in the `starter_project` directory. There should be no other messages in there yet.
+Take a look at the file called `StarterProjectTag.msg` under the `msg` folder in the `starter_project` directory. There should be no other messages in there yet.
 
 You may be asking now, how do I use this in C++? I just made some text file? CMake will *automatically* generate the C++ code for this message!
 
