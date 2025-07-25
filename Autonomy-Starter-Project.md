@@ -30,7 +30,7 @@ For perception, you will write a ROS node that uses camera data to detect ArUco 
     - Tag center location in camera space
     - An approximation for rover to tag distance
 
-Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perception) for the implementation! You will notice a common theme on MRover is breaking down problems into inputs and outputs then providing more details on specifics in separate locations.
+Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perception) for the implementation! You will notice a common theme on MRover is breaking down problems into inputs and outputs then providing more details on specifics in separate locations. And remember, the [ROS2 humble wiki](https://docs.ros.org/en/humble/index.html) is one of your greatest resources!!
 
 
 # Localization
