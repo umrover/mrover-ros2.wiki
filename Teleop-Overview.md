@@ -21,8 +21,6 @@ To support the frontend, we have a Django backend that connects to ROS via webso
 - Stores persistent data like GPS waypoints
 - Computes robotic arm commands
 
-## Start clicking on stuff below!
-
 # Resources
 
 [Teleop Quickstart](Teleop-Quick-Start)
