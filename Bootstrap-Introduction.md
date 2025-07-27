@@ -4,9 +4,9 @@ Bootstrap is a css framework that makes css styling a whole lot easier for you. 
 
 ## About CSS Frameworks
 
-CSS frameworks like **Bootstrap** and **TailwindCSS** are designed to reduce the need for writing separate ```.css``` files. Instead, styles can be applied directly in your HTML using predefined classes, making development more convenient.
+CSS frameworks like **Bootstrap** and **TailwindCSS** are designed to reduce or completely eliminate the need for writing separate ```.css``` files. Instead, styles can be applied directly in your HTML using predefined classes, making development more convenient.
 
-Although this approach can be powerful, we don’t fully adopt it in this project to keep the learning curve low. Since Vue components combine HTML, JavaScript, and CSS in one file, managing styles is already relatively convenient.
+Since Vue uses SFCs (Single File Components), and combines HTML, Javascript, and CSS all in one file, using ```<style scoped>``` makes styling already a lot more convenient. 
 
 That said, before jumping into ```<style scoped>``` to write something like:
 
@@ -20,7 +20,18 @@ You should consider using Bootstrap’s spacing utility instead:
 <div class="mb-3"></div>
 ```
 
-This keeps your code cleaner and more consistent with the rest of the project.
+To keep our codebase clean and consistent, **always prefer Bootstrap’s utility classes** (like `mb-3`, `text-center`, `d-flex`, etc.) over writing custom CSS in `<style scoped>`. These utilities cover most common styling needs such as spacing, alignment, colors, and layout.
+
+Use `<style scoped>` **only when**:
+
+- You need to define **custom styles** not covered by Bootstrap (e.g., a unique font family or a custom color),
+- Or when **overriding** Bootstrap defaults in a controlled and component-specific way.
+
+This approach helps us:
+
+- Maintain a uniform design language across the app
+- Reduce redundant CSS
+- Speed up development
 
 ## Bootstrap Spacing Utility
 Throughout the codebase, you’ll see classes like ```px-2``` and ```m-3```. These are Bootstrap utility classes that control padding and margin. They provide a fast and readable way to apply spacing without writing custom CSS.
