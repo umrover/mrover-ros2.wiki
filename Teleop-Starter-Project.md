@@ -1,315 +1,425 @@
 # Introduction
-This project will involve the creation of a drive control test bench, in which you will create an override for the joystick that we use to control the rover, send these joystick values to a backend where they will be mathematically converted to drivetrain values, then display these drivetrain values back on the GUI.
 
-In this tutorial any code that is surrounded by \*asteriks\* is code that you are meant to add to the project in a certain spot. Please make sure you understand what you are adding when you add it and ask questions as you go. This project is solely for your learning so take as much time as you need to understand what is actually happening as you go through it.
+This project will involve building an ArmControls component on a testing view, connecting that to the backend, then using the simulator and the THREE.js component to verify the implementation. 
+
+Any spot marked with a ```TODO``` indicates that code should be added there. 
+
+Please make sure you understand what you are adding when you add it and ask questions as you go. This project is solely for your learning so take as much time as you need to understand what is actually happening as you go through it.
 
 # Getting Started
 First, checkout the branch that has the starter project code: 
 ```bash
-git checkout teleop-starter
+git checkout teleop-starter-new
 ```
 Then checkout a new branch to work on:
 ```bash
 git checkout -b <your initials>/starter-project
 example: git checkout -b tjn/starter-project
 ```
-This will create a new branch so that you will not be changing your master branch in your git repository. You will NOT be pushing this branch, it is just there to keep it separate from your master branch.
-Whenever you checkout a new branch, make modifications to ROS messages, or modify the CMakeList files you need to build the Mrover ROS2 worksapce. To do this, run `./build.sh` in the `mrover` directory. In order to ensure Vue has all the dependencies/libraries it needs installed, go to the `starter_project/teleop/basestation_gui/frontend` folder and run the command `bun install`. If you do not have bun installed, run `curl -fsSL https://bun.sh/install | bash` first. Bun is a package manager and runs Javascript for us, which allows us to run the frontend. 
-To start the project, you will launch it with a launch file much like the main base station GUI. Ensure you're in the `starter_project/teleop` folder:
+
+Make sure that you have gone through the process detailed in [Teleop-Quickstart](Teleop-Quickstart) so that all dependencies are installed correctly
+
+Since this starter project is just another blank page added to the codebase, you would launch the backend just like you normally would, with:
+
 ```bash
-/home/<USER>/ros2_ws/src/mrover/starter_project/teleop $ ros2 launch mrover teleop_starter_launch.py
+ros2 launch mrover basestation.launch.py
 ```
-Then navigate to `localhost:8080` in your web browser.
 
-# The Starter Code
-Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
-<br/>
-First let's take a look at launch/teleop_starter_launch.py:
-<br/>
-``` python
-    backend_node = Node(
-            package="mrover",
-            executable="gui_starter_backend.sh",
-            name="teleop_backend"
-    )
+Then, open your browser, and go to ```http://localhost:8080/starter``` to verify that it has launched correctly. You should see the header, and the text "body" below. 
 
-    frontend_node = Node(
-            package="mrover",
-            executable="gui_starter_frontend.sh",
-            name="teleop_frontend"
-    )
+---
+
+# Understanding Websockets
+
+Websockets provide a persistent, two-way communication channel between the frontend and backend, Once the connection is established, messages are sent instantly with very low latency, which makes it suitable for live data applications like our frontend. 
+
+---
+
+# WebsocketStatus component
+
+Notice the navigation bar, particularly the ```wypt``` websocket status indicator at the top right. As explained by the diagram, a green blinking dot indicates a transmit, and a red blinking dot indicates a receive. 
+
+Now, in your terminal window where you previously launched the basestation, hit ```ctrl-c```. 
+
+You will notice that the ```wypt``` indicator's background has turned yellow. A yellow background indicates a disconnect, and usuually,
+
+## Lets try out the functionality of this component!
+
+Modify the ```<template>```: Replace the ```<h1>``` tag with a button. Connect the button to the method ```spamTestmessages()``` using ```@click```:
+
+```html
+<button class="btn btn-primary" @click="spamTestMessages">
+  send websocket messages
+</button>
 ```
-This runs gui_starter_backend.sh, a bash script which starts the Django app (our GUI). The other bash script starts the Vue.js frontend. Luckily, both applications automatically refresh after you make changes, so you shouldn't have to stop running this launch command when editing code.
-<br/><br/>
-Next let's take a look at package.json:
-``` json
-  "devDependencies": {
-    "@babel/core": "^7.12.16",
-    "@babel/eslint-parser": "^7.12.16",
-    "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-plugin-eslint": "~5.0.0",
-    ...
-```
-This file defines the packages that bun installs when you run `bun install`. You shouldn't need to touch this at all. However, if you need to ever use a dependency (such as a styling like bootstrap), run `bun install` in the frontend directory and it should look through the repo and install/update dependencies.
-<br/><br/>
-Next let's look at the frontend/src/components directory as well as router/index.js. MenuPage.vue defines the main menu that can be found at the default route of our program. <br/><br/> DriveControls.vue has some basic code to get values from the Joystick that is normally used to operate the rover.
-``` javascript
- interval = window.setInterval(() => {
-      const gamepads = navigator.getGamepads()
-      const gamepad = gamepads.find(gamepad => gamepad && gamepad.id.includes('Thrustmaster'))
-      if (!gamepad) return
 
-  }, updateRate*1000)
-```
-It's encouraged that you explore other files but these are the essential spots that are important to the starter code.
-Let's begin working on the motor sim!
-# Adding a route for the drive controls 
-First we are going to add a separate route, /motor_sim for the drive controls vue module. A route is simply a separate page under the same website. For example, for project management we use https://github.com, but our repo is located at https://github.com/umrover/mrover-ros2, "umrover/mrover-ros2" is the route to our repo.
+Now, when you click the button, you should observe the websocket indicator for the ```wypt``` consumer flash green five times. 
 
-To add our route we are going to add a MenuButton to the MenuPage component.
+Go back to the terminal window where you ran the basestation. You should observe the following message from the backend, which acknowledges that the message has been received by the django server:
 
-``` html
-<div>
-  <MenuButton link="/motor_sim" name="Motor Simulator"></MenuButton>
-</div>
+
+```bash
+[gui_backend.sh-1] [WARN] [1753735204.830010889] [gui_backend_node]: debug message received by consumer, 2025-07-28T20:40:04.827Z
 ```
-This will create a menu button that will link to the motor_sim route. The template section of the code should now look like:
+
+You have successfully used the websocket to send a message to the backend!
+
+---
+
+# Importing and using components
+
+Now, we'll import and develop the ```ArmControls``` and ```Rover3D``` components. 
+
+Add import statements for ```ArmControls.vue``` and ```Rover3D.vue``` at the top of your ```<script>``` section:
+
+```js
+import ArmControls from '../components/ArmControls.vue'
+import Rover3D from '../components/Rover3D.vue'
+```
+
+And register them in the component section. Remember that you can only use a component after it has been registered:
+
+```js
+components: {
+    ArmControls,
+    Rover3D,
+},
+```
+
+Whenever you add new components to a top-level view, you should be aware of the websocket consumers that they utilize. 
+
+> [!IMPORTANT]
+> To find which consumer handles a specific ROS2 topic or service, see [Consumers Lookup](Teleop-Consumers-Lookup)
+
+Looking in ```ArmControls``` And ```Rover3D```, you will see that they only use the ```arm``` websocket consumer. Therefore, we should initialize it in ```StarterProject.vue```:
+
+in ```mounted()```:
+```js
+this.$store.dispatch('websocket/setupWebSocket', 'arm')
+```
+
+and in ```unmounted()```
+```js
+this.$store.dispatch('websocket/closeWebSocket', 'arm')
+```
+> [!NOTE]
+> In Vuex, ```this.$store``` gives components access to the global store, which holds shared state and actions. In particular, we are using Vuex to store our websockets logic so that any component can access it by using ```this.$store.dispatch()```
+
+Now, you can incorporate these components into the ```<template>``` section, throwing them all under the ```view-wrapper``` div:
+
+```html
+<ArmControls class="island py-2" />
+<Rover3D class="island m-0 p-0" style="max-height: 700px;" />
+```
+
+> [!NOTE]
+> ```island``` is a custom css class, defined to give a component rounded corners and a white background. Implementation could be found in ```App.vue```
+
+Looking at your browser window, you should realize that the current layout is not ideal. 
+
+ith the test button and ```ArmControls``` taking up full separate rows. Move the button and the control into the same row by using a div with classes ```d-flex flex-column```, and add spacing as appropriate. 
+
+Your ```<template>``` section should now look like this
+
 ```html
 <template>
-  <div class="wrapper">
-    <div class="shadow p-3 mb-5 header">
-      <h1>Menu</h1>
-      <img class="logo" src="/mrover.png" alt="MRover" title="MRover" width="200" />
+  <div class="view-wrapper">
+    <div class="d-flex flex-col gap-2 mb-2">
+      <button class="btn btn-primary" @click="spamTestMessages">
+        send websocket messages
+      </button>
+      <ArmControls class="island py-2" />
     </div>
-    <div>
-      <MenuButton link="/motor_sim" name="Motor Simulator"></MenuButton>
+    <Rover3D class="island m-0 p-0" style="max-height: 700px;" />
+  </div>
+</template>
+```
+
+and ```<script>``` section:
+
+```js
+<script lang="ts">
+import ArmControls from '../components/ArmControls.vue'
+import Rover3D from '../components/Rover3D.vue'
+import { defineComponent } from 'vue'
+import Vuex from 'vuex'
+const { mapState } = Vuex
+import type { WebSocketState } from '../types/websocket'
+
+export default defineComponent({
+  components: {
+    ArmControls,
+    Rover3D,
+  },
+
+  mounted() {
+    this.$store.dispatch('websocket/setupWebSocket', 'arm')
+    this.$store.dispatch('websocket/setupWebSocket', 'waypoints')
+  },
+
+  unmounted() {
+    this.$store.dispatch('websocket/closeWebSocket', 'arm')
+    this.$store.dispatch('websocket/closeWebSocket', 'waypoints')
+  },
+
+  computed: {
+    ...mapState('websocket', {
+      waypointsMessage: (state: WebSocketState) => state.messages['waypoints'],
+    }),
+  },
+
+  watch: {
+    waypointsMessage(msg) {
+      console.log(msg)
+    },
+  },
+
+  methods: {
+    spamTestMessages() {
+      const interval = setInterval(() => {
+        this.$store.dispatch('websocket/sendMessage', {
+          id: 'waypoints',
+          message: {
+            type: 'debug',
+            timestamp: new Date().toISOString(),
+          },
+        })
+      }, 1000)
+      setTimeout(() => clearInterval(interval), 5000)
+    },
+  },
+})
+</script>
+```
+
+Check your browser window to see how it looks. Pretty neat, isnt it?
+
+---
+
+# Developing ```ArmControls```
+
+Now find ```ArmControls.vue``` in ```/src/components```. The core functionality in this component has already been implemented. 
+
+## Mode Selector
+
+First, lets make a button group to modify the **mode** variable. Add a div with the bootstrap group ```btn-group``` below the ```<div>``` containing the ```<h3>```
+
+```html
+<div
+class="btn-group d-flex"
+role="group"
+aria-label="Arm mode selection"
+>
+
+</div>
+```
+
+Inside this div, place two buttons, one selecting ```disabled```, and one for ```throttle```, the simplest controller mode that maps each joint of the arm to an axis:
+
+```html
+<button
+    type="button"
+    class="btn flex-fill"
+    :class="mode === 'disabled' ? 'btn-danger' : 'btn-outline-danger'"
+    @click="mode = 'disabled'"
+>
+    Disabled
+</button>
+<button
+    type="button"
+    class="btn flex-fill"
+    :class="mode === 'throttle' ? 'btn-success' : 'btn-outline-success'"
+    @click="mode = 'throttle'"
+>
+    Throttle
+</button>
+```
+
+As you can now see from your browser, the ```btn-group``` creates a joined effect on the buttons, the ```@click``` modifies the ```mode``` variable when selected, and the ```:class``` styling makes the button fill solid when selected. 
+
+
+## Send Controls
+
+The original code requires a **controller** to be connected in order to send controls. Here, we have modified the code using the **WASD** keys to mimic the left joystick of the controller, like so
+
+```js
+axes[0] = (this.keysPressed.d ? 1 : 0) - (this.keysPressed.a ? 1 : 0)
+axes[1] = (this.keysPressed.s ? 1 : 0) - (this.keysPressed.w ? 1 : 0)
+```
+
+**axes** and **buttons** are used to simulate an xbox controller. We will now send both the mode and the controls to the ```arm``` consumer. 
+
+There is already an interval set up in ```created()```, which repeats 30 times a second. As mentioned earlier, to access and use websockets, we will use ```this.$store.dispatch()```:
+
+```js
+this.$store.dispatch('websocket/sendMessage', {
+    id: 'arm',
+    message: {
+        type: 'ra_controller',
+        axes: axes,
+        buttons: buttons,
+    },
+})
+this.$store.dispatch('websocket/sendMessage', {
+    id: 'arm',
+    message: {
+        type: 'ra_mode',
+        mode: this.mode,
+    },
+})
+```
+
+---
+
+## Verify commands
+
+Open another terminal window, enter ```mrover```, then enter 
+
+```
+ros2 topic list
+```
+
+This should list all the topics which are live, which includes ```/arm_throttle_cmd``` which we are publishing to
+
+Now, enter ```ros2 topic echo /arm_throttle_cmd```. Place the window along side your browser window, focus on the browser, select ```throttle```, and press the WASD keys. You should see the published values react to your keystrokes. 
+
+This is the method used to debug ROS topic. 
+
+---
+
+## Completed ```ArmControls.vue```
+
+Now, your ```<template>``` section should look like this:
+
+```html
+<template>
+  <div class="d-flex flex-column align-items-center w-100">
+    <div class="d-flex flex-column gap-2" style="width: 500px; max-width: 100%">
+      <div class="d-flex justify-content-between align-items-center">
+        <h3 class="m-0">Arm Controls</h3>
+      </div>
+      <div
+        class="btn-group d-flex"
+      >
+        <button
+          type="button"
+          class="btn flex-fill"
+          :class="mode === 'disabled' ? 'btn-danger' : 'btn-outline-danger'"
+          @click="mode = 'disabled'"
+        >
+          Disabled
+        </button>
+        <button
+          type="button"
+          class="btn flex-fill"
+          :class="mode === 'throttle' ? 'btn-success' : 'btn-outline-success'"
+          @click="mode = 'throttle'"
+        >
+          Throttle
+        </button>
+      </div>
     </div>
   </div>
 </template>
 ```
 
-Now we need to add the MenuButton to the components of the vue module. Add the following line to the top of the script section of the code
-```javascript
-import MenuButton from './MenuButton.vue';
+and ```<script>```:
 
-export default {
-...
-```
-then add a components section to the export section
-``` javascript
-export default {
-    name: 'MenuPage',
+```js
+<script lang="ts">
+import { defineComponent } from 'vue'
+import Vuex from 'vuex'
+const { mapActions } = Vuex
 
-  components: {
-      MenuButton
-  }
-}
-```
-Your menu will now look like this:
-<br/>
-![image](https://user-images.githubusercontent.com/71604997/188680144-724e2145-3ba5-48e5-b25e-42cc5fed8122.png)
-<br/>
-You'll likely notice that when you click the button it takes you to a blank page. This is because we need to define the route. Open the src/router/index.js file. We are going to add a route that looks very much like the one that is already present for the menu. 
+const UPDATE_HZ = 30
 
-``` javascript
-import { createWebHistory, createRouter } from "vue-router";
-import Menu from "../components/MenuPage.vue";
-
-import DriveControls from "../components/DriveControls.vue";
-
-const routes = [
-  {
-    path: "/",
-    name: "Menu",
-    component: Menu,
-  },
-  {
-    path: '/motor_sim',
-    name: 'Motor Sim',
-    component: DriveControls
-  },
-];
-
-const router = createRouter({
-  history: createWebHistory(),
-  routes,
-});
-
-export default router;
-
-```
-
-"Drive Controls" should now be displayed on the /motor_sim route.
-
-# Sending a message to Django
-Head over to DriveControls.vue. Now you need to send joystick values from Vue to Django:
-```javascript
-created: function() {
-    this.interval = window.setInterval(() => {
-      /* 
-        To test this code either plug in the Thrustmaster and use this code:
-      */
-
-      const gamepads = navigator.getGamepads()
-      const gamepad = gamepads.find(gamepad => gamepad && gamepad.id.includes('Thrustmaster'))
-      if (!gamepad) return
-
-      this.sendMessage({
-        type: 'joystick',
-        axes: gamepad.axes,
-        buttons: gamepad.buttons.map(button => button.value)
-      })
-
-
-      /* 
-        OR, test the code with hardcoded values:
-      */
-      const axes = [0, 0.75, 0.1, 0.5, 0, 0] // index 1 affects forward/back, 2 affects twist/turn, 3 affects throttle
-      const buttons = Array(16).fill(0) // 16 buttons available to map to. None of them are "pressed" currently
-
-      this.sendMessage({
-        type: 'joystick',
-        axes: axes,
-        buttons: buttons
-      })
-      
-    }, 1000 / UPDATE_HZ)
-  }
-...
-```
-`this.sendMessage()` sends a JSON message to the Websocket stored in the Vuex store. This websocket will send the message to the Django backend.  
-
-# Processing our joystick values
-Now that the joystick values are sent to Django, they need to be mapped to the correct buttons and axes the operators expect as well as filter the input. Head over to backend/consumers.py. This code has been provided for you since it is new and complex. Last year, we had issues with axes swapping on the gamepads in Javascript, so a member created a class to handle input. As you can see below, the `receive()` function, which receives the JSON messages from the Websocket will send the joystick inputs to this function. This function will ultimately publish a `Twist()` message to ROS on the topic `/joystick_cmd_vel`. Feel free to look at joystick handling function more in depth.
-```python
-    def receive(self, text_data):
-        ...
-        match message:
-                case {
-                    "type": "joystick",
-                    "axes": axes,
-                    "buttons": buttons,
-                }:
-                    device_input = DeviceInputs(axes, buttons)
-                    send_joystick_twist(device_input)
-                case _:
-                    rospy.logwarn(f"Unhandled message: {message}")
-        ...
-
-```
-
-# Adding a custom ROS Topic Message
-Since the joystick values are being published to a ROS topic, we can now simulate what ESW does: calculate and publish motor output commands. To do this, first we are going to create a custom ROS message file. ROS has many msg types defined such as `Twist` which is what the joystick publisher publishes, but many times we want to send a custom messages on topics. To begin, create a new file called WheelCmd.msg inside the `starter_project/teleop/msg` folder. 
-<br/>
-Your workspace should now look like this:
-<br/>
-<br/>
-![image](https://github.com/user-attachments/assets/9c04ca8c-0539-45be-856d-916daa95d173)
-<br/>
-<br/>
-Inside the WheelCmd.msg file we will define the members of the message we are going to be sending:
-```
-float64 left
-float64 right
-```
-Note that these message files use types according to the ROS message format defined [here](http://wiki.ros.org/msg#Fields).
-<br/>
-
-Now navigate back to the mrover directory and run `./build.sh` again to add your message to the mrover package. You must run `./build.sh` any time a msg or srv is created or modified!
-
-# Transform joystick values to motor outputs
-Currently, our interface can send Vue data and publish to ROS, but what about the other way? Next, we'll create a subscriber to listen to the /wheel_cmd topic and then send that data to Vue through the websocket. Add this code to backend/consumers.py.
-
-```python
-class GUIConsumer(JsonWebsocketConsumer):
-    def connect(self) -> None:
-        self.accept()
-
-        ########################################################################################
-        # Use self.forward_ros_topic when you want to get data from a ROS topic to a GUI
-        # without needing any modifications done on it. For instance, reading motor output.
-        ########################################################################################
-        self.forward_ros_topic("/wheel_cmd", WheelCmd, "wheel_cmd")
-```
-This function was created by one of our members and makes it easy to send an entire ROS message through the websocket to Vue.
-
-Now Import your messages at the top of the python script
-```python
-from mrover.msg import WheelCmd
-```
-# Adding Motor Outputs to the GUI
-The final step will be to display the output values that are given for the motors in order to observe the outputs of whatever algorithm you chose.
-
-Head back to DriveControls.vue to begin on this.
-
-The first step to doing this will be adding variables to hold the most recent wheel_cmd values.
-
-```javascript
-export default {
+export default defineComponent({
   data() {
     return {
-      left: 0,
-      right: 0,
+      mode: 'disabled',
+      keysPressed: {
+        w: false,
+        a: false,
+        s: false,
+        d: false,
+      },
+      interval: 0,
     }
   },
-```
-There are a few things to note about this code block. For one, all values declared in the data() section need to be prefixed with "this." when accessing them at any time. This is because they are member variables of the Vue component and thus can be accessed in any context and are not just local to a certain function or context (It's a very common javascript syntax).
-Now we will display these values on the GUI.
-```html
-  <div>
-      <p>Drive Controls</p>
-      <div>
-        <p>Left Motor Output: {{left}}</p>
-        <p>Right Motor Output:  {{right}}</p>
-      </div>
-  </div>
-```
-Putting things in double curly braces will output the member value of the Vue component with the same name. Note that since this only works for member components, you do not need to use "this."
-
-Since we sent the wheel_cmd values from Django to Vue, we need to assign the left and right values as each message is received. This can be done through the watcher of the message variable stored in the Vuex store. This message variable stores the current message received in the websocket.
-```javascript
-data() {
-    return {
-      left: 0,
-      right: 0,
-    }
+  mounted() {
+    document.addEventListener('keydown', this.handleKeyDown)
+    document.addEventListener('keyup', this.handleKeyUp)
   },
+  created() {
+    this.interval = window.setInterval(() => {
+      const axes = [0, 0, 0, 0]
+      const buttons: boolean[] = []
+      axes[0] = (this.keysPressed.d ? 1 : 0) - (this.keysPressed.a ? 1 : 0)
+      axes[1] = (this.keysPressed.s ? 1 : 0) - (this.keysPressed.w ? 1 : 0)
 
-  watch: {
-    message(msg) {
-      if (msg.type == 'wheel_cmd') {
-        left = msg.left;
-        right = msg.right;
+      this.$store.dispatch('websocket/sendMessage', {
+        id: 'arm',
+        message: {
+          type: 'ra_controller',
+          axes: axes,
+          buttons: buttons,
+        },
+      })
+      this.$store.dispatch('websocket/sendMessage', {
+        id: 'arm',
+        message: {
+          type: 'ra_mode',
+          mode: this.mode,
+        },
+      })
+    }, 1000 / UPDATE_HZ)
+  },
+  beforeUnmount() {
+    window.clearInterval(this.interval)
+    document.removeEventListener('keydown', this.handleKeyDown)
+    document.removeEventListener('keyup', this.handleKeyUp)
+  },
+  methods: {
+    ...mapActions('websocket', ['sendMessage']),
+    handleKeyDown(event: KeyboardEvent) {
+      const key = event.key.toLowerCase()
+      if (key === ' ') {
+        this.mode = 'disabled'
       }
-    }
+      if (key in this.keysPressed) {
+        this.keysPressed[key as keyof typeof this.keysPressed] = true
+      }
+    },
+    handleKeyUp(event: KeyboardEvent) {
+      const key = event.key.toLowerCase()
+      if (key in this.keysPressed) {
+        this.keysPressed[key as keyof typeof this.keysPressed] = false
+      }
+    },
   },
-...
-```
-# Testing your Motor Simulator
-You may have been asking yourself through this starter project "How am I going to test this code?" Well, either use a joystick or hard-coded joystick values to test in DriveControls.vue. In order to test the code, run the teleop_starter_launch.py to launch the frontend and backend:
-```bash
-ros2 launch mrover teleop_starter_launch.py
+})
+</script>
 ```
 
-In another terminal, run the `motor_sim.py` script. This creates another ROS node which subscribes to the joystick commands topic and simulates what ESW does (calculates a left and right motor output and publishes to /wheel_cmd).
-```bash
-ros2 run mrover motor_sim.py
+---
+
+# Testing
+
+In another terminal window, enter ```mrover```, then 
+
+```
+ros2 launch mrover simulator.launch.py
 ```
 
-OR, you can go further and use the beauty of ROS. You can create a custom Joystick message with axes and buttons and put a subscriber in consumers.py with the callback being the function `send_joystick_twist`. Them, you can use rostopic to publish custom messages. The rostopic command line utility allows us to send our own custom messages to any ros topic using only the terminal.
+This will launch the sim and allow us to test our ```ArmControls``` component. 
 
-You can send a Joystick messages by entering:
-```bash
-ros2 pub /joystick mrover/Joystick '{axes : [0,0,0,0,0,0], buttons: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}'
-```
-To test if you're receiving WheelCmds, you can also use ros2 topic, but publish a simple Twist message:
-```bash
-ros2 topic pub /joystick_cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0, 0.0, 1.8]''
-```
-ros2 topic pub is a super helpful tool for debugging, the other most important command to know about is ros2 topic echo. After sending your joystick message run the following command in another terminal:
-```bash
-ros2 topic echo /wheel_cmd
-```
-This should display the same values that are displayed on the GUI end of things. You can learn more about ros2 topic [here](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html).
+In the newly launched simulator window (the one with the 3D world), press ```esc``` to unlock your cursor, and press ```p``` to enable physics. Then, uncheck the ```Publish IK``` checkbox on the left sidebar. 
 
-With this, you have finished the teleop starter project and hopefully should feel comfortable writing code that can be used to control the rover. Congratulations!
+Back in your browser, click the ```Throttle``` button in ```ArmControls```. 
+
+Now, when you press the ```**WASD**``` keys, you should see the ```Rover3D``` move, responding to the rover's joints in the simulator. 
+
+
+---
+
+# Congratulations, you've finished the starter project!
