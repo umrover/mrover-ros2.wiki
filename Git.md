@@ -64,7 +64,7 @@ There are two ways to undo things in a github repository:
 `git revert <commit hash>`: Can be used to restore the specified commit. However, this is preferred over the `reset` because it will not rewrite the commit history and instead it will add a new commit undoing all of the changes things the desired commit.
 
 ## MRover Git Workflow:
----
+--
 
 ##### Git Postulates:
 - People should get credit for their PRs on `main`
