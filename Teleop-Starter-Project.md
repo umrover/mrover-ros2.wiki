@@ -117,9 +117,7 @@ Now, you can incorporate these components into the ```<template>``` section, thr
 > [!NOTE]
 > ```island``` is a custom css class, defined to give a component rounded corners and a white background. Implementation could be found in ```App.vue```
 
-Looking at your browser window, you should realize that the current layout is not ideal. 
-
-ith the test button and ```ArmControls``` taking up full separate rows. Move the button and the control into the same row by using a div with classes ```d-flex flex-column```, and add spacing as appropriate. 
+Looking at your browser window, you should realize that the current layout is not ideal, with the test button and ```ArmControls``` taking up full separate rows. Move the button and the control into the same row by using a div with classes ```d-flex flex-column```, and add spacing as appropriate. 
 
 Your ```<template>``` section should now look like this
 
