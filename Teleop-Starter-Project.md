@@ -45,6 +45,8 @@ You will notice that the ```wypt``` indicator's background has turned yellow. A 
 
 ## Lets try out the functionality of this component!
 
+Open ```/teleoperation/basestation_gui/frontend/src/views/StarterProject.vue```
+
 Modify the ```<template>```: Replace the ```<h1>``` tag with a button. Connect the button to the method ```spamTestmessages()``` using ```@click```:
 
 ```html
@@ -198,7 +200,7 @@ Check your browser window to see how it looks. Pretty neat, isnt it?
 
 # Developing ```ArmControls```
 
-Now find ```ArmControls.vue``` in ```/src/components```. The core functionality in this component has already been implemented. 
+Now find ```ArmControls.vue``` at ```/teleoperation/basestation_gui/frontend/src/components/ArmControls.vue```. The core functionality in this component has already been implemented. 
 
 ## Mode Selector
 
