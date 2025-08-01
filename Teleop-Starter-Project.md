@@ -41,7 +41,7 @@ Notice the navigation bar, particularly the ```wypt``` websocket status indicato
 
 Now, in your terminal window where you previously launched the basestation, hit ```ctrl-c```. 
 
-You will notice that the ```wypt``` indicator's background has turned yellow. A yellow background indicates a disconnect, and usuually,
+You will notice that the ```wypt``` indicator's background has turned yellow. A yellow background indicates a disconnect, either because of a websocket error or that we have shut down the backend. 
 
 ## Lets try out the functionality of this component!
 
