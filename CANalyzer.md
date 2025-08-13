@@ -1,7 +1,7 @@
 # CANalyzer
 
 CANalyzer will be a custom CAN bus analyzer tool device. The end-goal is to have a fully embedded
-device that can be used to monitor and log CAN bus traffic. Use a Raspberry Pi with an FDCANUSB or PiCAN FD HAT to receive and handle any traffic on a CAN bus using SocketCAN with C++.
+device that can be used to monitor and log CAN bus traffic. Use a Raspberry Pi with an FDCANUSB or PiCAN FD HAT to receive and handle any traffic on a CAN bus using SocketCAN.
 
 ## Project Goals
 
