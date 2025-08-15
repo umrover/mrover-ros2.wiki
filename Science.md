@@ -14,13 +14,13 @@ can_bridge.cpp uses SocketCAN to publish CAN traffic from the science boards to 
 
 ## MCU Code and IOC
 
-MCU code and IOC can be found ![here](https://github.com/umrover/mrover-ros2/tree/science_board/esw/fw/science)
+MCU code and IOC can be found [here](https://github.com/umrover/mrover-ros2/tree/science_board/esw/fw/science)
 
 ---
 
 ## ROS Bridge
 
-ROS bridge can be found ![here](https://github.com/umrover/mrover-ros2/blob/urc-25/esw/science_hw_bridge.cpp)
+ROS bridge can be found [here](https://github.com/umrover/mrover-ros2/blob/urc-25/esw/science_hw_bridge.cpp)
 
 ---
 
