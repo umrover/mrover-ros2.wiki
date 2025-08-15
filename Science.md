@@ -6,9 +6,9 @@ The science board on our team's rover is a PCB with an STM32 MCU and various com
 
 ## System Overview
 
-The 2024-2025 rover used two science boards in its ISH system. Each responsible for two heaters, two thermistors, one LED, and one of the boards was responsible for the sensor suite (a protoboard with two I2C sensors and two analog sensors). Each heater and LED has its own MOSFET connected to a GPIO pin on the MCU, allowing us to enable and disable the devices. All analog devices including the thermistors where connected to one of the two ADCs on the MCU. Finally, each I2C sensor had its own I2C bus. Sensor data, heater states, heater temperatures, and LED states were sent to the Jetson over CAN using the CAN transceiver on the science board.
+The 2024-2025 rover used two science boards in its ISH system. Each board is responsible for two heaters, two thermistors, and one LED. Additionally, one board manages the sensor suite (a protoboard with two I2C sensors and two analog sensors). Each heater and LED has its own MOSFET connected to a GPIO pin on the MCU, allowing us to enable and disable the devices. All analog devices including the thermistors were connected to one of the two ADCs on the MCU. Finally, each I2C sensor had its own I2C bus. Sensor data, heater states, heater temperatures, and LED states were sent to the Jetson over CAN using the CAN transceiver on the science board.
 
-can_bridge.cpp uses SocketCAN to publish CAN traffic from the science boards to ROS 2 topics. science_hw_bridge.cpp then subscribes to these topics and handles decoding messages and publishing data to multiple topics. science_hw_brige.cpp also handles the control logic for enabling and disabling the heaters and LEDs controlled by the science board, sending CAN messages to the board when the user makes requests through the team's teleop GUI.
+can_bridge.cpp uses SocketCAN to publish CAN traffic from the science boards to ROS 2 topics. science_hw_bridge.cpp then subscribes to these topics and handles decoding messages and publishing data to multiple topics. science_hw_bridge.cpp also handles the control logic for enabling and disabling the heaters and LEDs controlled by the science board, sending CAN messages to the board when the user makes requests through the team's teleop GUI.
 
 ---
 
