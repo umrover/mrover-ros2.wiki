@@ -43,12 +43,12 @@
 
 
 ## State machine diagram
-![image](https://user-images.githubusercontent.com/50927446/213591107-dacbad52-1541-443f-a386-fae8091bc05c.png)
+<img width="708" height="603" alt="image" src="https://github.com/user-attachments/assets/29f2f228-2085-45f8-b395-bd0d6003b4bc" />
  
 Note: State machine diagrams are generated using the state machine visualizer tool
 Note 2: It may seem like we have "duplicate" arrows in this diagram. This is not a bug in the visualizer. We sometimes have two separate transitions that are representing the same state change. This is done to express the reason behind the state change more cleanly.
 
-run: `rosrun mrover visualizer.py` in order to have live visualization of what's going on in the state machine.
+run: `ros2 run mrover visualizer.py` in order to have live visualization of what's going on in the state machine.
 
 ## What is a State Machine and why do we use Smach?
 
