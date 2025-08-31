@@ -258,7 +258,7 @@ The Trajectory class is an abstract class that we use to represent a planned pat
 
 ## SearchTrajectory
 
-<img width="800" height="800" alt="spiral" src="https://github.com/user-attachments/assets/3350d895-deaa-4209-b741-a36dfcd9f38c" />
+<img width="400" height="400" alt="spiral" src="https://github.com/user-attachments/assets/3350d895-deaa-4209-b741-a36dfcd9f38c" />
 
 The SearchTrajectory is a trajectory that is created to represent a search pattern for the rover. It has an additional property added to the class representing the fid_id that we are looking for as well as a list of directions indicating the order of the spiral. It will generate a list of coordinates representing target positions along a 2D square spiral emanating outwards from the waypoint using the following function. (this is copy-pasted directly from the code)
 
