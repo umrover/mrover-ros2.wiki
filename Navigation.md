@@ -28,7 +28,7 @@
 
 6. [Gate](#Gate)
 7. [Trajectory](#Trajectory)
-8. [Search Trajectory](#SeachTrajectory)
+8. [Search Trajectory](#SearchTrajectory)
 9. [Gate Trajectory](#GateTrajectory)
 
 
@@ -257,6 +257,8 @@ The rover class keeps track of the interface regarding the rover itself
 The Trajectory class is an abstract class that we use to represent a planned path that the rover takes. It is made up of a list of coordinates (still an np array) and maintains an internal pointer to the current point that the rover is on in the list. The base functions of getting the current point (`get_cur_pt`) and incrementing the point (`increment_pt`) are implemented in the base class itself. Below is the documentation regarding the two children of the Trajectory class, SearchTrajectory and GateTrajectory
 
 ## SearchTrajectory
+
+<img width="800" height="800" alt="spiral" src="https://github.com/user-attachments/assets/3350d895-deaa-4209-b741-a36dfcd9f38c" />
 
 The SearchTrajectory is a trajectory that is created to represent a search pattern for the rover. It has an additional property added to the class representing the fid_id that we are looking for as well as a list of directions indicating the order of the spiral. It will generate a list of coordinates representing target positions along a 2D square spiral emanating outwards from the waypoint using the following function. (this is copy-pasted directly from the code)
 
