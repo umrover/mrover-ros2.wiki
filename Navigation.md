@@ -184,7 +184,7 @@ Transitions:
 ## Path Planning
 
 > [!NOTE]
-> A* Path Planning has not been merged into main yet. Find it on `nav/cost-map`
+> A* Path Planning has not been merged into main yet. Find it on `nav/cost_map`
 
 ### A* Algorithm
 
