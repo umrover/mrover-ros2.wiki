@@ -22,19 +22,24 @@
 
     3.8 [Stuck Recovery State](#Stuck-Recovery-State)
 
-4. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
+4. [Path Planning](#Path-Planning)
+    4.1 [A* Algorithm](#a-algorithm)
+    4.2 [Costmap Integration](#costmap-integration)
 
-    4.1 [Context](#Context-Functions/Attributes)
+5. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
 
-    4.2 [Rover](#Rover)
+    5.1 [Context](#Context-Functions/Attributes)
 
-    4.3 [Environment](#Environment)
+    5.2 [Rover](#Rover)
 
-    4.4 [Course](#Course)
+    5.3 [Environment](#Environment)
 
-5. [DriveController Class](#DriveController-Class)
-6. [Trajectory](#Trajectory)
-7. [SearchTrajectory](#SearchTrajectory)
+    5.4 [Course](#Course)
+
+6. [DriveController Class](#DriveController-Class)
+7. [Trajectory](#Trajectory)
+8. [SearchTrajectory](#SearchTrajectory)
+9. [ArmController](#armcontroller)
 
 
 ## State machine diagram
@@ -176,6 +181,33 @@ Transitions:
 * If recovery is complete or timeout is reached: Return to the previous state
 * Else stay in Stuck Recovery State
 
+## Path Planning
+
+> [!NOTE]
+> A* Path Planning has not been merged into main yet. Find it on `nav/cost-map'
+
+### A* Algorithm
+
+The navigation system uses a custom A* implementation for path planning with comprehensive costmap integration.
+
+**Features**:
+- **Costmap Integration**: Uses occupancy grid data for intelligent obstacle avoidance
+- **Heuristic Functions**: Multiple heuristic options optimized for different scenarios
+- **Path Smoothing**: Post-processing algorithms for smoother trajectories
+- **Failure Handling**: Graceful handling of path planning failures with fallback strategies
+
+**Key Classes**:
+- `AStar`: Main path planning algorithm implementation
+- `SpiralEnd`: Exception for spiral completion scenarios
+- `NoPath`: Exception for path planning failure cases
+- `OutOfBounds`: Exception for out-of-bounds coordinate requests
+
+**Algorithm Characteristics**:
+- **Optimal Path Finding**: Guarantees optimal paths when possible
+- **Obstacle Avoidance**: Intelligently routes around detected obstacles
+- **Cost Optimization**: Minimizes traversal cost while maintaining safety
+- **Real-time Performance**: Optimized for real-time navigation requirements
+
 ## Context, Rover, Environment, Course
 
 Context is a class that holds many common functions and variables between the states. It serves as the bridge between the Navigation node and the other ROS nodes. The context class also holds references to an object of the Rover class as well as an object of the Environment class and Course class. The Rover class deals with all data related to the rover, the environment class deals with all data related to the environment surrounding the rover. See below for a list of important functions in the Context, Rover, Environment, and Course
@@ -303,3 +335,26 @@ x_coords = np.cos(angles) * radii
 y_coords = np.sin(angles) * radii
 vertices = np.hstack((x_coords.reshape(-1, 1), y_coords.reshape(-1, 1)))
 ```
+
+## Arm Controller
+> [!NOTE]
+> Arm Controller has not been merged into main yet. Find it on `nlj/arm-controller'
+The ArmController is a ROS2 node that handles the robotic arm's motion control. It takes high-level commands (like "move the end effector to this position") and converts them into low-level joint commands that the actual arm motors can execute.
+
+**What it does:**
+- Converts end effector position/orientation commands into joint angles (inverse kinematics)
+- Converts end effector velocity commands into joint velocities 
+- Tracks the current arm position using forward kinematics
+- Validates that commands are within safe joint limits
+- Supports three modes: position control, velocity control, and a special "typing" mode
+- Publishes the arm's current state to the TF tree for other nodes to use
+
+**Key features:**
+- Safety checks to prevent the arm from hitting its limits
+- Automatic velocity scaling if commands are too fast
+- Timeout protection (stops if no commands received for 0.3 seconds)
+- Real-time joint limit validation
+
+Basically, it's the "translator" between high-level arm commands and the actual motor movements needed to execute them safely.
+
+For an in-depth review of the logic refer to this document: [IK.pdf](https://github.com/user-attachments/files/22069295/IK.pdf)
