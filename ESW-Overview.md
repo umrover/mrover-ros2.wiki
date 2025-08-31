@@ -1,18 +1,18 @@
 # Embedded Software
 
-The embedded software team of MRover (ESW) writes the driver code that allows the other programming subteams to utilize the electronic equipment on the rover. ESW works primarily with libraries in C, Python, and C++ to abstract the functions needed by the other teams for easy use. To do this we use different communication protocols such as I2C and UART to transmit and receive relative data from sensors.
+The embedded software team of MRover (ESW) writes the driver code that allows the other programming subteams to utilize the electronic equipment on the rover. ESW works primarily with libraries in C, Python, and C++ to abstract the functions needed by the other teams for easy use. To do this we use different communication protocols such as I2C and CAN to transmit and receive relative data from sensors.
 
 This page will list all the systems that the ESW sub-team must write code for. If you are interested in helping out or in any of these systems or offering suggestions for improvement, please reach out! You can do this via by sending a message on Slack or by submitting a GitHub issue ticket.
 
 The steps for onboarding are listed below in the separate section.
 
-Wiki has been updated as of September 20, 2023.
+Wiki has been updated as of 01 September 2025.
 
 ## Quick Summary of Systems
 
 Brushless motors (for the drive system and parts of the arm) are driven by moteus brushless motor controllers.
 
-Brushed motors (for parts of the arm, the ISH system, the SA system, and the mast gimbal) are driven by STM32 chips. We are currently developing custom brushed motor controller PCBs.
+Brushed motors (for parts of the Robotic Arm system, the Science Payload system, and the mast gimbal) are driven by STM32 chips. We are currently developing custom brushed motor controller PCBs.
 
 The science system is primarily controlled by a different STM32 chip. We are currently developing a custom science board PCB.
 
