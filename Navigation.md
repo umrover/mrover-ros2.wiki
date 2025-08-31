@@ -108,21 +108,22 @@ Actions (Published messages): The Waypoint state publishes drive commands (Twist
 Transitions: 
 
 * If the waypoint at `waypoint_index` is None: transition into the done state
-* If we see an AR tag (via a message from perception): Transition into the Approach Post state
-* If we complete a waypoint with an attached AR Tag ID: Transition into Approach Post state (IN DEVELOPMENT: transition into search state)
+* If we are at a target from a previous leg: Transition into the Backup state (to avoid driving through the previous leg's target)
+* If we see the target (via a message from perception): Transition into the Approach Target state
+* If we complete a waypoint with an attached AR Tag ID: Transition into Costmap Search state)
 * Else: Stay in Waypoint State
 
-### Approach Post State:
+### Approach Target State:
 
-Summary: The Approach Post State (inherited from Base State) was created to command the rover towards a spotted fiducial target (AR tag).
+Summary: The Approach Target State (inherited from Base State) was created to command the rover towards a target.
 
 Actions (Published messages): The Approach Post state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the spotted AR tag as the position input to the get_drive_command function and if the function returns true, we have reached the AR tag so we exit the state.
 
 
 Transitions:
 
-* If fiducial tag position is None: Return to Search State
-* If we have arrived at the AR Tag: Return WaypointTraverse
+* If the target position is None for a long period of time: Return to the previous state(Search/Waypoint state)
+* If we have arrived at the target: Return Done state
 * Else stay in Approach Post State
 
 
@@ -140,33 +141,6 @@ Transitions:
 * If we have seen a post during gate search: return Partial Gate state
 * If we have finished all the points in the trajectory: return Done state
 * Else stay in Search
-
-### Partial Gate State
-
-Summary: The Partial Gate State allows the rover to search for the second post of a gate when it has already found one of the associated posts.
-
-Actions (Published messages): Publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the search pattern as the position input to the get_drive_command function and if the function returns true we have reached the next point in the search pattern so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire search pattern and just give up (maybe we don't have to do this).
-
-INCLUDE DIAGRAM OF PATH HERE
-
-Transitions:
-
-* If fiducial position is None: return to Search state
-* If a gate is found: return Gate Traverse state
-* If second post is not yet found along path: return Partial Gate state
-* If path is completed, but second post is not found: return Done state (maybe change)
-
-### Gate State
-
-Summary: The Gate state allows the rover to traverse through the gate. It is active when the rover has an estimate regarding the gate's position (via the gate object in the context being not None). See the documentation below regarding the Gate class, Trajectory Class, and GateTrajectory class for more info regarding the exact mechanics of how these structures work. This section is just regarding the high-level logic of how the gate state works.
-
-Actions (Published messages): The Gate state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the gate trajectory as the position input to the get_drive_command function and if the function returns true we have reached the next point in the gate trajectory so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire gate path so we go into the Done state.
-
-
-Transitions:
-
-* If we have finished all the points in the Trajectory: return done
-* Else stay in Gate
 
 ### Water Bottle State
 Summary: The water bottle state is enacted similarly to the search state. The difference mainly being that the search spiral is modified where the rover will take a lower cost (a route that avoids obstacles). This lower cost route is found with the a custom implementation of the A-STAR. The algorithm uses an occupancy grid that shows the cost of each cell. After the algorithm adds the cost of distance from the search spiral and other factors that contribute to the rover getting stuck. 
