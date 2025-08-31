@@ -137,7 +137,7 @@ Transitions:
 
 * TODO 
 
-###Backup State
+### Backup State(Not merged into master yet)
 Summary: The Backup state is entered into after we complete a search for a target(e.g. the tag). We enter this state because after arriving to a target, as we move onto another leg, we don't want to run over the previous target. Instead we opt to retrace the rover's path backwards for some distance to lower the odds of collision with a target. 
 
 Actions: The Backup state publishes drive commands (Twist messages) that are calculated via the get_drive_command function using the position all previous points in the rover's path history.
