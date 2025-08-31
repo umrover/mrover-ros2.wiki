@@ -184,7 +184,7 @@ Transitions:
 ## Path Planning
 
 > [!NOTE]
-> A* Path Planning has not been merged into main yet. Find it on `nav/cost-map'
+> A* Path Planning has not been merged into main yet. Find it on `nav/cost-map`
 
 ### A* Algorithm
 
@@ -338,7 +338,8 @@ vertices = np.hstack((x_coords.reshape(-1, 1), y_coords.reshape(-1, 1)))
 
 ## Arm Controller
 > [!NOTE]
-> Arm Controller has not been merged into main yet. Find it on `nlj/arm-controller'
+> Arm Controller has not been merged into main yet. Find it on `nlj/arm-controller`
+
 The ArmController is a ROS2 node that handles the robotic arm's motion control. It takes high-level commands (like "move the end effector to this position") and converts them into low-level joint commands that the actual arm motors can execute.
 
 **What it does:**
