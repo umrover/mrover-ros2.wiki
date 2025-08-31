@@ -29,21 +29,19 @@
 [Updating CI](Updating-CI)
 
 #### ESW
+
 [ESW Overview](ESW-Overview)
-
-[Electrical System Overview](Electrical-System-Overview)
-
-[Science](Science)
-
-[Brushless Motors](Brushless-Motors)
-
-[Brushed Motors](Brushed-Motors)
-
-[Raman](Raman)
 
 [ESW Starter Project](ESW-Starter-Project)
 
+<!--
+[Electrical System Overview](Electrical-System-Overview)
+[Science](Science)
+[Brushless Motors](Brushless-Motors)
+[Brushed Motors](Brushed-Motors)
+[Raman](Raman)
 [STM32 Startup Boot Options](STM32-Startup-Boot-Options)
+-->
 
 #### Teleop
 [Teleop Overview](Teleop-Overview)
