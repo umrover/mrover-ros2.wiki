@@ -18,11 +18,15 @@ The science system is primarily controlled by a different STM32 chip. We are cur
 
 The camera system is run on the Jetson to stream camera feed.
 
+<!--
+
 ## System Block Diagram
 
 Below is an OUTDATED system block diagram (this was for Dahlia, the 2022-2023 rover). It includes systems such as the brushless motors (moteus), brushed motors, science, and camera systems.
 
 ![ESW System 2023 drawio](https://user-images.githubusercontent.com/71603173/232123443-c7f17ebb-9b77-43d4-bc94-eca1750b5d6c.png)
+
+-->
 
 ## Onboarding
 
@@ -30,6 +34,6 @@ Below are the all the things you need to do for onboarding (Steps 1-2 are indepe
 
 1. [Install Ubuntu OS](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
 2. [Install ROS on Ubuntu](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
-3. Follow the steps on the [ESW Starter Project](https://github.com/umrover/mrover-ros/wiki/ESW-Starter-Project) page. This has a few more steps.
-4. Finished! Now go ask a lead to get involved on our [projects](https://github.com/umrover/mrover-ros/wiki/2024-Projects)!
+3. Follow the steps on the [ESW Starter Project](https://umrover.github.io/mrover-esw/getting-started/intro/) page. This has a few more steps.
+4. Finished! Now go ask a lead to get involved on our [projects](https://umrover.github.io/mrover-esw/projects/overview26/)!
 
