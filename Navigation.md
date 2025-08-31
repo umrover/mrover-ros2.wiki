@@ -11,22 +11,12 @@
     3.3 [Approach Post State](#Approach-Post-State)
 
     3.4 [Search State](#Search-State)
-
-    3.5 [Partial Gate State](#Partial-Gate-State)
-
-    3.6 [Gate State](#Gate-State)
     
-    3.7 [Water Bottle State](#Water-Bottle-State)
+    3.5 [Costmap Search State](#Costmap-Bottle-State)
 
-4. [Driver, FailureZones, and PathPlanner](#driver-failurezones-and-pathplanner) 
+    3.6 [Backup State](#Backup-State)
 
-   4.1 [Driver](#Driver)
-
-   4.2 [FailureZones](#FailureZones)
-
-   4.3 [Path Planner](#pathplanner-failurezone-avoidance)
-
-5. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
+4. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
 
     5.1 [Context](#Context-Functions/Attributes)
 
@@ -138,7 +128,7 @@ Transitions:
 
 * TODO
 
-### Costmap Search State
+### Costmap Search State(Not merged into master yet)
 Summary: The costmap search state is enacted similarly to the search state. The difference mainly being that the search spiral is modified where the rover will take a lower cost (a route that avoids obstacles). This lower cost route is found with the a custom implementation of the A-STAR. The algorithm uses an occupancy grid that shows the cost of each cell. After the algorithm adds the cost of distance from the search spiral and other factors that contribute to the rover getting stuck. 
 
 Actions: Like the Search state, the Costmap Search state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the search pattern as the position input and the costmap to develop a custom path to follow, and calls the get_drive_command function. If the function returns true we have reached the next point in the search pattern so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire search pattern and just give up (maybe we don't have to do this)
@@ -146,6 +136,16 @@ Actions: Like the Search state, the Costmap Search state publishes drive command
 Transitions: 
 
 * TODO 
+
+###Backup State
+Summary: The Backup state is entered into after we complete a search for a target(e.g. the tag). We enter this state because after arriving to a target, as we move onto another leg, we don't want to run over the previous target. Instead we opt to retrace the rover's path backwards for some distance to lower the odds of collision with a target. 
+
+Actions: The Backup state publishes drive commands (Twist messages) that are calculated via the get_drive_command function using the position all previous points in the rover's path history.
+
+Transitions: 
+
+* Returns to the Done state if there are no more waypoints to traverse to in the course
+* Else returns to the Waypoint State
 
 ## DriveController Class
 
