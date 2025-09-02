@@ -4,9 +4,9 @@
 
 > The last post may have obstacles in the way that require autonomous avoidance, such as being in a boulder field
 
-**Problem**: When navigating during the auton mission, the rover may encounter rocky terrain which could cause the rover to break or get stuck. As a result, it is perception's job to detect where these obstacles are and relay that information over to the navigation system.
+**Problem**: When navigating during the auton mission, the rover may encounter rocky terrain which could cause the rover to break or get stuck. As a result, it is perception's job to detect where these obstacles are and relay that information over to the navigation system. This was done last year, but it is too slow to the point where we elected to turn the cost map off during missions
 
-**Solution**: Perception will construct a local costmap using the ZED's point cloud [surface normals](https://www.stereolabs.com/docs/depth-sensing/using-depth/#getting-normal-map). The cost map will be centered around a requested waypoint, and in have a grid indicating how difficult it would be to traverse the corresponding terrain.
+**Solution**: Perception will investigate different ways to speed the cost map up. The current idea is to run the cost map during missions where it is not needed and save the information (either by publishing or to a file) to be loaded in when needed.
 
 <hr>
 
@@ -26,12 +26,12 @@ Completed Steps:
 5. Fill global costmap in using local costmap
 
 Future Steps:
-1. Create height based costmap in sim
-2. Test height based costmap on zed
-3. Create topological costmap in sim
-4. Test topological costmap on zed
+1. Create save file for costmap state
+2. Test save file
+3. Create costmap state topic
+4. Test costmap state topic
 
-The main goal of these steps are to create an accurate costmap. Previous strategies have led to hallucinated objects. As a result, this project may require many iterations for different cost map types, alongside IRL testing!!.
+The main goal of these steps are to create an accurate and fast costmap. This may require many iterations and will need to be tested IRL!!
 
 <hr>
 
