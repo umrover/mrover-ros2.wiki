@@ -12,7 +12,7 @@
 
 **Interface** (subject to change)
 
-Node: `costmap`
+Node: `cost_map`
 
 Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) (ZED point cloud)
 
