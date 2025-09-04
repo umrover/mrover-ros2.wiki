@@ -85,7 +85,7 @@ Why dual‑antenna: it computes true heading from the fixed baseline vector betw
 - Sky view and multipath
   - Give both antennas an equally unobstructed, symmetric sky view. Keep clear of large metal panels, masts, or reflective surfaces that can cause multipath interference. Aim for consistent C/N0 and satellite counts on both antennas.
 
-#### Further Guidance and Specs:
+#### Further Guidance and Specs
 - Product page (UM982): [ArduSimple simpleRTK3B Compass](https://www.ardusimple.com/product/simplertk3b-compass/)
 - UM98x configuration guide (UPrecise, commands, base/rover modes): [How to configure Unicore UM980/UM981/UM982](https://www.ardusimple.com/how-to-configure-unicore-um980-um981-um982/)
 
