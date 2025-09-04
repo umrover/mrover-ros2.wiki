@@ -29,34 +29,69 @@ The range to a satellite is essentially calculated by multiplying the carrier wa
 
 #### How MRover Uses RTK
 
-Our RTK configuration currently consists of one base station module and one rover module. The easiest way to remember our configuration is as follows, the base station rtk module will be located on the MRover base station and the rover rtk module will be located on the MRover rover.
+Our RTK configuration currently consists of one base station module and one rover module. The easiest way to remember our configuration is as follows, the base station rtk module will be located in the MRover base station and the rover rtk module will be located on the MRover rover.
 
- - Networking: the base station's RTCM corrections are sent over LCM to the rover where they are written over serial directly to the rover's gps module. The result being that if the base station is working correctly and you can communicate with the rover then the connection between the base station and rover gps modules has already been established.
+ - Networking: the base station’s RTCM corrections are sent over ROS 2 on the `rtcm` topic (`rtcm_msgs/Message`) by the `basestation_gps_driver.py` node, and the rover driver subscribes to `rtcm` and writes the bytes over serial directly to the rover’s GPS receiver. The result being that if the base station is working correctly and you can communicate with the rover then the connection between the base station and rover gps modules has already been established. To verify, run on the rover: `ros2 topic echo /rtcm` (or `ros2 topic hz /rtcm`). This will confirm that RTCM messages are being received and that the publish rate is as expected.
 
- - On the base station, the `base_station/gps` program should be run to interface with the base station gps module, the device file for the base station gps module may vary based on what devices are currently plugged in but it is expected to be a `ttyACM` device where a number starting from zero is appended to the device name to specify which device is which. Expect the base station gps filepath to be `/dev/ttyACM0` and you should probably be fine. If you need to change the file path to the mounted device file you can do so by changing the config file located in `config/gps/config.json`. The relevant key to change is `filename` for the `base_station` object.
+ - On the base station, launch `ros2 launch mrover localization_basestation.launch.py` to interface with the base station gps module, the device file for the base station gps module may vary based on what devices are currently plugged in but it is expected to be a `ttyACM` device where a number starting from zero is appended to the device name to specify which device is which. Expect the base station gps filepath to be `/dev/ttyACM0` and you should probably be fine. If you need to change the file path to the mounted device file you can do so by changing the parameters located in `mrover/config/localization.yaml` under `basestation_gps_driver` (keys: `port`, `baud`).
 
- - On the rover, the `jetson/gps` program should be run to interface with the rover gps module, the device file for the rover gps module may vary based on the devices that are currently plugged in but will most likely be some variant of `/dev/ttyACM`. Expect the rover gps filepath to be `/dev/ttyACM0` when running on the physical rover. If you are testing both the rover and base station gps modules connected to a single computer, then first plug in the base_station and then the rover, the rover gps module should be mounted to the device file `/dev/ttyACM1`. If you need to change the expected filepath you can do so on the config `config/gps/config.json` the object of interest is currently labeled `onboard` but may at some point be renamed to `jetson`. The relevant field is `filename`.
+ - On the rover, launch `ros2 launch mrover localization.launch.py` to interface with the rover gps module, the device file for the rover gps module may vary based on the devices that are currently plugged in but will most likely be some variant of `/dev/ttyACM`. Expect the rover gps filepath to be `/dev/ttyACM0` when running on the physical rover; when testing both modules on a single computer, first plug in the basestation and then the rover so the rover gps module is mounted to `/dev/ttyACM1`. If you need to change the expected filepath you can do so in `mrover/config/localization.yaml` under `rover_gps_driver` (use `port_unicore` for Unicore or `port_ublox` for u‑blox).
 
-#### The Config
+- Basestation bring‑up
+  - Launch: `ros2 launch mrover localization_basestation.launch.py`
+  - Hardware: [ArduSimple SimpleRTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) (u‑blox F9P) RTK GNSS receiver, connected via USB serial (typically `/dev/ttyACM0`).
+  - Node: `basestation_gps_driver.py`
+    - Reads UBX+RTCM3; logs Survey‑In (`NAV‑SVIN`), GNSS status (`NAV‑PVT`), satellites (`NAV‑SAT`).
+    - Publishes:
+      - `rtcm` (`rtcm_msgs/Message`) — corrections to rover
+      - `basestation/position` (`sensor_msgs/NavSatFix`) — reference position (decoded from RTCM 1005)
+      - `basestation/satellite_signal` (`mrover/SatelliteSignal`) — per‑constellation SNRs
+  - Configure in `mrover/config/localization.yaml` under `basestation_gps_driver` (`port`, `baud`).
 
-The config is located in `config/gps` and holds configuration information for both the base station and rover gps code.
+- Rover bring‑up
+  - Launch: `ros2 launch mrover localization.launch.py`
+  - Hardware: [ArduSimple simpleRTK3B Compass](https://www.ardusimple.com/product/simplertk3b-compass/) (Unicorecomm UM982, dual‑antenna, triple‑band) RTK GNSS receiver, connected via USB serial on the Jetson (typically `/dev/ttyACM*` when you SSH into the rover).
+  - Node: `rover_gps_driver` (C++, Unicore path)
+    - Subscribes: `/rtcm` (forwards corrections to the receiver over serial)
+    - Publishes: `/gps/fix` (`sensor_msgs/NavSatFix`), `/gps_fix_status` (`mrover/FixStatus`), `/gps/satellite_signal` (`mrover/SatelliteSignal`)
+    - Configure in `mrover/config/localization.yaml` under `rover_gps_driver` (`port_unicore`, `baud_unicore`, `frame_id`)
+  - Unicore UM98x configuration guide (advanced): [How to configure Unicore UM980/UM981/UM982](https://www.ardusimple.com/how-to-configure-unicore-um980-um981-um982/)
 
-For rover:
- - `baudrate`: The baud rate the rover gps module is configured to communicate at over serial
+- Device rules (stable serial names)
+  - Udev rules create:
+    - `/dev/unicore_gps` for Unicore N4
+    - `/dev/ublox_gps` for u‑blox F9P
+  - See `ansible/roles/esw/files/rules/99-gps.rules`.
 
- - `filename`: The path to the device file that the rover gps module is mounted to
+- Status expectations
+  - No corrections available/used:
+    - `/gps_fix_status.fix_type` = `NONE` (valid standalone GNSS, no RTK applied) or `NO_SOL` (no valid GNSS position; e.g., indoors or no satellites).
+    - Verify: `/rtcm` has no traffic, or rover not subscribed/forwarding; check antenna/sky view.
+  - Corrections available but integer ambiguity not resolved:
+    - `/gps_fix_status.fix_type` = `FLOAT` (RTK float). Centimeter-to-decimeter level; can fluctuate with signal quality.
+    - Verify: `/rtcm` shows traffic; rover sees satellites but baseline/geometry or SNR not sufficient for `FIXED`.
+  - Corrections available and integer ambiguity resolved:
+    - `/gps_fix_status.fix_type` = `FIXED` (RTK fixed). Centimeter-level relative accuracy.
+    - Expect: stable satellite visibility, dual-frequency signals, consistent corrections.
+  - Basestation survey-in:
+    - Let the basestation complete UBX `NAV-SVIN` (survey-in) for a stable, repeatable reference before expecting rover `FLOAT`/`FIXED`.
 
- - `max_error_count`: The number of consecutive exceptions that can occur before the error is propagated forward and crashes the program
+#### The Config 
 
- - `sleep`: The amount of time in seconds that the gps code should take to release priority to other co-routines (listen for rtcm corrections)
-
-For basestation: 
-
- - `baudrate`: The baud rate the base station gps module is configured to communicate at over serial
-
- - `filename`: The path to the device file that the base staion gps module is mounted to
-
- - `buffsize`: The size in bytes that each lcm message should be. Too small of a buffsize may result in the rover module not accepting the rtcm corrections and too large of a buffsize may cause networking issues
+- Location: `mrover/config/localization.yaml`
+- Global
+  - `world_frame`, `rover_frame`
+  - `ref_lat`, `ref_lon`, `ref_alt` (set to the site start to get meaningful ENU meters)
+- Basestation (`basestation_gps_driver.ros__parameters`)
+  - `port`: e.g., `/dev/ttyACM0`
+  - `baud`: e.g., `38400`
+- Rover — Unicore default (`rover_gps_driver.ros__parameters`)
+  - `port_unicore`: e.g., `/dev/unicore_gps`
+  - `baud_unicore`: e.g., `115200`
+  - `frame_id`: e.g., `"right_gps_frame"`
+- Rover — u‑blox alternative (`rover_gps_driver.ros__parameters`)
+  - `port_ublox`: e.g., `/dev/ublox_gps`
+  - `baud_ublox`: e.g., `38400`
 
 
 ## IMU
