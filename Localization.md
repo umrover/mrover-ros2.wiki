@@ -9,13 +9,85 @@ GPS (Global Positioning System) is a system that uses signals from an array of s
    <img src="https://user-images.githubusercontent.com/32557768/189783892-0ada5db3-5be6-4ce7-8665-06aa7e897b7e.png" width="600">
 </p>
 
-### GPS Driver
-
+### What is a GPS Driver?
 <img align="right" src="https://user-images.githubusercontent.com/32557768/192074714-abb42cc7-c791-4b06-892a-503c4229689d.png" width="400" />
 
-We use an [ArduSimple RTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) GPS receiver. Once configured, this receiver outputs [NMEA messages](https://en.wikipedia.org/wiki/NMEA_0183) ([full reference here](https://gpsd.gitlab.io/gpsd/NMEA.html)) over USB, which contain all of the GPS data we need for our autonomy system. In order to get them from serial messages on a USB port to ROS messages sent to our autonomy nodes, we need a GPS driver.
+A GPS driver is the glue between a GPS receiver’s serial/binary output and the ROS 2 topics the rest of localization stack consumes. It:
+- Opens the receiver’s USB or serial port.
+- Parses messages coming out of the receiver (NMEA 0183 at minimum; some receivers also speak UBX or Unicore proprietary).
+- Publishes standard ROS 2 messages for downstream nodes. On the rover it also forwards RTCM3 corrections into the receiver input so RTK can converge (We will cover the RTK technique in the following paragraphs).
 
-Fortunately, there is already a ROS package that handles this for us, called [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver). This package can be configured to read from a certain USB port at a certain baud rate, and to accept messages that produce either estimated position covariance or estimated velocity. These parameters are configured in `config/esw.yaml`. The driver will then publish [NavSatFix](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) messages to the `\fix` topic, which contains the information we want.
+We run two cooperating GPS drivers: one on the basestation to produce RTK corrections, and one on the rover to consume those corrections and publish the rover’s position and status.
+
+#### Reference background
+
+- NMEA spec overview: [NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183)
+  - A simple, ASCII text protocol emitted by GNSS receivers. Each “sentence” (e.g., GGA, RMC, GSA, GSV, GST) carries a specific set of fields such as time, latitude/longitude, fix type, satellite list, and estimated errors.
+  - Drivers read these sentences line-by-line from a serial port (or TCP) and extract geodetic position and quality indicators for use by the rest of the stack.
+- Common ROS package for NMEA → NavSatFix: [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver)
+  - Fortunately, a ROS package that listens to a serial/TCP NMEA stream and converts it into standard ROS messages, primarily `sensor_msgs/NavSatFix` on a `/fix` topic.
+  - It handles timestamping, `frame_id`, and (when available) pulls covariance from GST. It does not generate RTK corrections; it just translates the receiver’s NMEA output into ROS messages so downstream nodes can consume position cleanly.
+
+Tip for new members: If `/gps_fix_status` will not leave `NONE`, you are likely indoors, the antenna view is obstructed, or the rover is not actually receiving RTCM corrections from the base.
+
+### Basestation GPS driver
+
+#### What is the basestation doing?
+We use the u‑blox F9P‑class RTK receiver, namely, [ArduSimple SimpleRTK2B Budget](https://www.ardusimple.com/product/simplertk2b/), that sits at a fixed point and runs a survey‑in to establish a stable reference. While stationary, it produces RTCM3 corrections that let the rover resolve integer ambiguities and achieve centimeter‑level relative accuracy. Why survey‑in matters: it statistically averages the base’s position until it stabilizes, so all subsequent RTCM corrections are referenced to a consistent, low‑noise coordinate; in this codebase, `localization/basestation_gps_driver.py` monitors UBX `NAV‑SVIN` (logs “survey‑in started/complete”) and decodes RTCM 1005 to publish `basestation/position`. If you start using corrections before `NAV‑SVIN.valid` is achieved (or while the reference is drifting), the rover is more likely to remain in `FLOAT` or oscillate; once survey‑in completes, steadier corrections make achieving and holding `FIXED` far more likely.
+
+#### Exactly what our basestation driver does
+- Serial input: opens the receiver’s USB CDC‑ACM interface.
+- Reads: UBX status plus RTCM3 correction messages produced by the receiver.
+- Publishes:
+  - `rtcm` (RTCM3 bytes): consumed by the rover process and forwarded into the rover receiver.
+  - `basestation/position` (`sensor_msgs/NavSatFix`): the base reference position, stable after survey-in completes.
+  - `basestation/satellite_signal` (`mrover/SatelliteSignal`): SNR and constellation view for placement checks.
+
+#### Field indicators of an working basestation
+
+- RTCM corrections present and steady
+  - Check `ros2 topic hz /rtcm`: expect a stable non-zero rate (~10 Hz). Bursty, zero, or rapidly fluctuating rates indicate a wiring/config issue.
+  - Spot-check with `ros2 topic echo /rtcm`: you should see a non-empty byte payload publishing consistently.
+- Survey-in completes and stabilizes reference
+  - The basestation logs UBX `NAV-SVIN` with `.active` (in progress) and `.valid` (complete). Once complete, mean accuracy (`meanAcc`) should be small and stable (typical F9P defaults target ≤2 m before declaring valid; tighter is better).
+  - After completion, the published `basestation/position` should no longer drift beyond small noise.
+- Healthy satellite environment
+  - GNSS satellites in use should be comfortably >8 and ideally across multiple constellations (GPS, Galileo, BeiDou, GLONASS, QZSS).
+  - Signal levels (C/N0, published via `basestation/satellite_signal`) should be mostly in the ~35–50 dB‑Hz range in open sky, with consistent counts over time. Persistently low SNR (<25 dB‑Hz), frequent dropouts, or large swings suggest poor placement, cabling, or obstructions.
+- If unhealthy
+  - No `/rtcm` traffic, survey-in never reaches `.valid`, very low satellite count/SNR, or drifting `basestation/position` → re-check antenna sky view, cabling/connectors, ground plane, and basestation configuration.
+
+### Rover GPS driver
+
+#### Our Rover GPS Receiver
+We use the [ArduSimple simpleRTK3B Compass](https://www.ardusimple.com/product/simplertk3b-compass/) with the Unicorecomm UM982 dual‑antenna, multi‑band receiver.
+
+Why dual‑antenna: it computes true heading from the fixed baseline vector between two antennas, so orientation remains accurate at low speed and standstill. This improves localization observability.
+
+#### Exactly what our rover driver does
+- Subscribes to `rtcm` and writes those bytes to the UM982 over serial.
+- Parses NMEA and available status from the rover receiver.
+- Publishes:
+  - `/gps/fix` (`sensor_msgs/NavSatFix`) — geodetic position for the rest of localization.
+  - `/gps_fix_status` (`mrover/FixStatus`) — `NONE | FLOAT | FIXED | NO_SOL`.
+  - `/gps/satellite_signal` (`mrover/SatelliteSignal`) — SNR and constellation counts.
+
+#### Physical hookup tips for UM982 dual‑antenna
+
+- Identify and wire the correct ports
+  - Use the master (GPS1 / Port A) and slave (GPS2 / Port B) connectors as documented. The heading sign is defined from master → slave. If your reported heading is 180° off, the connectors are swapped or the baseline sign does not match the rover’s forward axis.
+- Baseline length and placement
+  - Keep antennas level, at the same height, and rigidly mounted. A 1.0 m baseline typically yields ~0.14° heading accuracy; longer baselines improve precision with diminishing returns on a small rover like ours.
+  - Maintain at least ~0.6–1.0 m separation when space is limited. Ensure the baseline aligns with your desired heading reference (e.g., rover +X).
+- Antennas, cables, and RF hygiene
+  - Use matching multiband GNSS antennas (L1/L2/L5 as required by the receiver) with proper ground planes (our current antennas should be mounted on baseplates). Keep coax runs short, low‑loss, and similar in length/quality for both antennas to minimize phase bias.
+  - Fully seat and torque SMA connectors; avoid wobbly adapters. Route RF cables away from high‑current wiring and switching supplies to reduce EMI.
+- Sky view and multipath
+  - Give both antennas an equally unobstructed, symmetric sky view. Keep clear of large metal panels, masts, or reflective surfaces that can cause multipath interference. Aim for consistent C/N0 and satellite counts on both antennas.
+
+Further Guidance and Specs:
+- Product page (UM982): [ArduSimple simpleRTK3B Compass](https://www.ardusimple.com/product/simplertk3b-compass/)
+- UM98x configuration guide (UPrecise, commands, base/rover modes): [How to configure Unicore UM980/UM981/UM982](https://www.ardusimple.com/how-to-configure-unicore-um980-um981-um982/)
 
 ### RTK
 
@@ -36,32 +108,6 @@ Our RTK configuration currently consists of one base station module and one rove
  - On the base station, launch `ros2 launch mrover localization_basestation.launch.py` to interface with the base station gps module, the device file for the base station gps module may vary based on what devices are currently plugged in but it is expected to be a `ttyACM` device where a number starting from zero is appended to the device name to specify which device is which. Expect the base station gps filepath to be `/dev/ttyACM0` and you should probably be fine. If you need to change the file path to the mounted device file you can do so by changing the parameters located in `mrover/config/localization.yaml` under `basestation_gps_driver` (keys: `port`, `baud`).
 
  - On the rover, launch `ros2 launch mrover localization.launch.py` to interface with the rover gps module, the device file for the rover gps module may vary based on the devices that are currently plugged in but will most likely be some variant of `/dev/ttyACM`. Expect the rover gps filepath to be `/dev/ttyACM0` when running on the physical rover; when testing both modules on a single computer, first plug in the basestation and then the rover so the rover gps module is mounted to `/dev/ttyACM1`. If you need to change the expected filepath you can do so in `mrover/config/localization.yaml` under `rover_gps_driver` (use `port_unicore` for Unicore or `port_ublox` for u‑blox).
-
-- Basestation bring‑up
-  - Launch: `ros2 launch mrover localization_basestation.launch.py`
-  - Hardware: [ArduSimple SimpleRTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) (u‑blox F9P) RTK GNSS receiver, connected via USB serial (typically `/dev/ttyACM0`).
-  - Node: `basestation_gps_driver.py`
-    - Reads UBX+RTCM3; logs Survey‑In (`NAV‑SVIN`), GNSS status (`NAV‑PVT`), satellites (`NAV‑SAT`).
-    - Publishes:
-      - `rtcm` (`rtcm_msgs/Message`) — corrections to rover
-      - `basestation/position` (`sensor_msgs/NavSatFix`) — reference position (decoded from RTCM 1005)
-      - `basestation/satellite_signal` (`mrover/SatelliteSignal`) — per‑constellation SNRs
-  - Configure in `mrover/config/localization.yaml` under `basestation_gps_driver` (`port`, `baud`).
-
-- Rover bring‑up
-  - Launch: `ros2 launch mrover localization.launch.py`
-  - Hardware: [ArduSimple simpleRTK3B Compass](https://www.ardusimple.com/product/simplertk3b-compass/) (Unicorecomm UM982, dual‑antenna, triple‑band) RTK GNSS receiver, connected via USB serial on the Jetson (typically `/dev/ttyACM*` when you SSH into the rover).
-  - Node: `rover_gps_driver` (C++, Unicore path)
-    - Subscribes: `/rtcm` (forwards corrections to the receiver over serial)
-    - Publishes: `/gps/fix` (`sensor_msgs/NavSatFix`), `/gps_fix_status` (`mrover/FixStatus`), `/gps/satellite_signal` (`mrover/SatelliteSignal`)
-    - Configure in `mrover/config/localization.yaml` under `rover_gps_driver` (`port_unicore`, `baud_unicore`, `frame_id`)
-  - Unicore UM98x configuration guide (advanced): [How to configure Unicore UM980/UM981/UM982](https://www.ardusimple.com/how-to-configure-unicore-um980-um981-um982/)
-
-- Device rules (stable serial names)
-  - Udev rules create:
-    - `/dev/unicore_gps` for Unicore N4
-    - `/dev/ublox_gps` for u‑blox F9P
-  - See `ansible/roles/esw/files/rules/99-gps.rules`.
 
 - Status expectations
   - No corrections available/used:
@@ -267,4 +313,32 @@ https://www.youtube.com/watch?v=HCd-leV8OkU <br>
 https://www.youtube.com/watch?v=qCZ2UTgLM_g <br>
 https://www.youtube.com/watch?v=DbE4PMgqp3s <br>
 https://www.mathworks.com/videos/sensor-fusion-part-2-fusing-a-mag-accel-and-gyro-to-estimate-orientation-1569411056638.html <br>
+
+## Launch Descriptions
+
+- Basestation bring‑up
+  - Launch: `ros2 launch mrover localization_basestation.launch.py`
+  - Hardware: [ArduSimple SimpleRTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) (u‑blox F9P) RTK GNSS receiver, connected via USB serial (typically `/dev/ttyACM0`).
+  - Node: `basestation_gps_driver.py`
+    - Reads UBX+RTCM3; logs Survey‑In (`NAV‑SVIN`), GNSS status (`NAV‑PVT`), satellites (`NAV‑SAT`).
+    - Publishes:
+      - `rtcm` (`rtcm_msgs/Message`) — corrections to rover
+      - `basestation/position` (`sensor_msgs/NavSatFix`) — reference position (decoded from RTCM 1005)
+      - `basestation/satellite_signal` (`mrover/SatelliteSignal`) — per‑constellation SNRs
+  - Configure in `mrover/config/localization.yaml` under `basestation_gps_driver` (`port`, `baud`).
+
+- Rover bring‑up
+  - Launch: `ros2 launch mrover localization.launch.py`
+  - Hardware: [ArduSimple simpleRTK3B Compass](https://www.ardusimple.com/product/simplertk3b-compass/) (Unicorecomm UM982, dual‑antenna, triple‑band) RTK GNSS receiver, connected via USB serial on the Jetson (typically `/dev/ttyACM*` when you SSH into the rover).
+  - Node: `rover_gps_driver` (C++, Unicore path)
+    - Subscribes: `/rtcm` (forwards corrections to the receiver over serial)
+    - Publishes: `/gps/fix` (`sensor_msgs/NavSatFix`), `/gps_fix_status` (`mrover/FixStatus`), `/gps/satellite_signal` (`mrover/SatelliteSignal`)
+    - Configure in `mrover/config/localization.yaml` under `rover_gps_driver` (`port_unicore`, `baud_unicore`, `frame_id`)
+  - Unicore UM98x configuration guide (advanced): [How to configure Unicore UM980/UM981/UM982](https://www.ardusimple.com/how-to-configure-unicore-um980-um981-um982/)
+
+- Device rules (stable serial names)
+  - Udev rules create:
+    - `/dev/unicore_gps` for Unicore N4
+    - `/dev/ublox_gps` for u‑blox F9P
+  - See `ansible/roles/esw/files/rules/99-gps.rules`.
 
