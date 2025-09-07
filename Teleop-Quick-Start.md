@@ -9,6 +9,7 @@ git checkout teleop
 This is the main teleop branch. Features will be developed checked out from and merged into this branch. In the mrover home directory, run the following commands:
 
 ```bash
+./build.sh
 ./ansible.sh teleop.yml
 ```
 then
