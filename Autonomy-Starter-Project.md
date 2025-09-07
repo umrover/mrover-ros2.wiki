@@ -8,8 +8,6 @@ When you complete the project you will have a rover that uses its localization s
 
 [![Solution Video](https://i9.ytimg.com/vi/H43zXWK88_c/mq2.jpg?sqp=CJi8mbcG-oaymwEmCMACELQB8quKqQMa8AEB-AH-BYAC4AOKAgwIABABGHIgTyg7MA8=&rs=AOn4CLBdUoSc71sv2S9d0wsMf_-6L_yIdw)](https://youtu.be/H43zXWK88_c)
 
-FAQ: https://github.com/umrover/mrover-ros/discussions/165
-
 # Getting Started
 
 Use the `mrover` command to navigate to `~/ros2_ws/src/mrover`:
