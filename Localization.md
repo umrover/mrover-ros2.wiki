@@ -313,6 +313,8 @@ https://www.youtube.com/watch?v=HCd-leV8OkU <br>
 https://www.youtube.com/watch?v=qCZ2UTgLM_g <br>
 https://www.youtube.com/watch?v=DbE4PMgqp3s <br>
 https://www.mathworks.com/videos/sensor-fusion-part-2-fusing-a-mag-accel-and-gyro-to-estimate-orientation-1569411056638.html <br>
+Helpful group project from ROB 530: https://www.youtube.com/watch?v=WHBgSqRPpu4
+https://arxiv.org/pdf/2311.04320
 
 ## Launch Descriptions
 
