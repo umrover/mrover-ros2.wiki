@@ -1,7 +1,7 @@
 # Installation:
 
 1. Disable SIP:
-You must [disable system protection](https://developer.apple.com/documentation/security/disabling-and-enabling-system-integrity-protection)
+You must [disable system protection](https://developer.apple.com/documentation/security/disabling-and-enabling-system-integrity-protection) (it's different for intel vs apple silicon macs)
 
 2. Install [xcode](https://apps.apple.com/us/app/xcode/id497799835?mt=12)
 > [!IMPORTANT]  
