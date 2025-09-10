@@ -1,5 +1,0 @@
-Context
-
-Plan
-
-Desired Outcome
