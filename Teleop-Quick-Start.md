@@ -10,7 +10,7 @@ This is the main teleop branch. Features will be developed checked out from and 
 
 ```bash
 ./build.sh
-./ansible.sh teleop.yml
+./ansible.sh build.yml
 ```
 then
 ```
