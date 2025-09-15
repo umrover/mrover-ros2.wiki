@@ -45,9 +45,9 @@ Implementing these two functions will require some thought and we will not provi
 
 ![Cars on a road](https://upload.wikimedia.org/wikipedia/commons/9/9a/Depth_cues_1.png)
 
-### Selecting the Center-most Tag
+### Selecting the Closest Tag
 
-Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to ($\frac{image width}{2}$, $\frac{image height}{2}$) is smallest. Go ahead and fill in the `Perception::selectTag` function.
+Next you will want to select the tag from this vector that is closest to the camera. In other words, the tag with the highest closeness metric. Go ahead and fill in the `Perception::selectTag` function.
 
 ### Publishing the Tag
 
