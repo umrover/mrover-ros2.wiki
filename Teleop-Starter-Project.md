@@ -198,7 +198,7 @@ Check your browser window to see how it looks. Pretty neat, isnt it?
 
 # Developing ```ArmControls```
 
-Now find ```ArmControls.vue``` at ```/teleoperation/basestation_gui/frontend/src/components/ArmControls.vue```. The core functionality in this component has already been implemented. 
+Now open up ```ArmControls.vue``` in your preferred text editor, located at ```/teleoperation/basestation_gui/frontend/src/components/ArmControls.vue```. The core functionality in this component has already been implemented. 
 
 ## Mode Selector
 
