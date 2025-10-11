@@ -2,6 +2,7 @@
 
 **Problem**: When following an A* path with frequent heading changes, the rover cannot simultaneously turn and drive forward. Each heading change forces a stop, rotation in place, and then forward motion. This makes navigation inefficient and jerky, even though the path itself is technically collision-free.
 
-**Solution**: We will introduce a path-tracking controller that allows the rover to turn and move forward simultaneously, smoothing jagged global paths into continuous arcs. To do this we will use [Pure Pursuit](https://www.mathworks.com/help/nav/ug/pure-pursuit-controller.html). This algorithm picks a lookahead point on the path at a fixed distance ahead of the robot and then computes the curvature of the circular arc connecting the robot’s current position to this point.
+**Solution**: We will introduce a path-tracking controller that allows the rover to turn and move forward simultaneously, smoothing jagged global paths into continuous arcs. To do this we will use [Pure Pursuit](https://wiki.purduesigbots.com/software/control-algorithms/basic-pure-pursuit). This algorithm picks a lookahead point on the path at a fixed distance ahead of the robot and then computes the curvature of the circular arc connecting the robot’s current position to this point.
 
-<img width="579" height="189" alt="image" src="https://github.com/user-attachments/assets/b19b9822-3a07-4a02-8d84-71d6c709a3d9" />
+<img width="346" height="261" alt="Screenshot 2025-10-10 at 9 11 32 PM" src="https://github.com/user-attachments/assets/a914dfdc-40a8-4f55-bc5d-ceb7014d883d" />
+<img width="291" height="177" alt="Screenshot 2025-10-10 at 9 11 49 PM" src="https://github.com/user-attachments/assets/2279dfa2-f2cc-48f4-a9a6-376064f295e3" />
