@@ -43,7 +43,7 @@
 
 
 ## State machine diagram
-<img width="708" height="603" alt="image" src="https://github.com/user-attachments/assets/29f2f228-2085-45f8-b395-bd0d6003b4bc" />
+<img width="943" height="400" alt="image" src="https://github.com/user-attachments/assets/a5995b95-7650-4484-af3b-199e4f868227" />
  
 Note: State machine diagrams are generated using the state machine visualizer tool
 Note 2: It may seem like we have "duplicate" arrows in this diagram. This is not a bug in the visualizer. We sometimes have two separate transitions that are representing the same state change. This is done to express the reason behind the state change more cleanly.
