@@ -6,6 +6,7 @@ We want to implement this because  the inward spiral approach because it’s mor
 <img width="237" height="241" alt="Screenshot 2025-10-10 at 10 10 00 PM" src="https://github.com/user-attachments/assets/5eedb30f-d637-4fc8-8186-a4711c87ae9c" />
 <img width="237" height="241" alt="Screenshot 2025-10-10 at 10 10 25 PM" src="https://github.com/user-attachments/assets/fa80fd85-9ca7-4791-8184-75b3d8a798e2" />
 <img width="152" height="87" alt="Screenshot 2025-10-10 at 10 11 49 PM" src="https://github.com/user-attachments/assets/4ee0f95e-4b19-4b2a-9cf8-1cf922e7c21d" />
+
 Outwards spiraling -- our current implementation -- is on the left and inward spiraling is on the right.
 
 # Implementation
