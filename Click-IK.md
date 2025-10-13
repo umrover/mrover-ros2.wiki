@@ -1,3 +1,6 @@
+> [!NOTE]
+> This project is going to be more complex and hands-on compared to other new projects due to the complexity of the robotic's arm system as a whole
+
 # Overview
 Click IK is an extension of the existing Arm IK System that enables intuitive, point-and-click control of the robotic arm enabling operatorsto  click on a point in the camera feed to move the arm's end effector to that location. This system provides a more natural interface for teleoperation, particularly for the ES mission. 
 
