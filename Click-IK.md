@@ -1,5 +1,16 @@
-# Click IK: Click-to-Move Arm Control
+# Click IK
 
+## Overview
+Click IK is an extension of the existing Arm IK System that enables intuitive, point-and-click control of the robotic arm enabling operatorsto  click on a point in the camera feed to move the arm's end effector to that location. This system provides a more natural interface for teleoperation, particularly for the ES mission. 
 
-**Problem**: We currently only use the costmap to avoid obstacles when in `WaterBottleSearchState`, but we anticipate there possibly being obstacles during other parts of the auton mission.
-In conjunction with the IK arm controller system we want to implement Click IK, a way for operators to click on a point and have the arm move there. The arm controller currently supports position control, velocity control, and typing modes, but requires manual coordinate input or pre-programmed positions. Operators need a more intuitive way to control the arm during missions, especially when precise positioning is required for tasks like object manipulation or sample collection.
+In order to support operator awareness and safety, a possible extension for this would be to determine which pixels in the camera image correspond to reachable and safe positions for the arm. These points would be highlighted in green to indicate that they can be safely reached.
+
+## Implementation
+Click IK will receive 3D position data from a perception node. The perception node is responsible for converting the clicked pixel coordinates from the GUI into a 3D point using the point cloud.
+
+Once Click IK receives the 3D target position, it performs the following steps:
+1. Designates a safe path for the arm to follow to reach the target position.
+2. Sends the planned motion path to the arm controller, which executes the movement.
+3. Communicates information about which points are safe or unsafe back to teleop, allowing the operator to see visual feedback (e.g., green highlighting for reachable points).
+
+For reference, the old click IK implementation can be found [here](https://github.com/umrover/mrover-ros/tree/click-ik)
