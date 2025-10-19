@@ -22,3 +22,6 @@ You must [disable system protection](https://developer.apple.com/documentation/s
 6. Run `./build.sh`
 
 7. Run `ros2 launch mrover simulator.launch.py`
+
+# Alternative VM Installation
+If you're having trouble with the regular installation above(installation failing, simulator crashing, etc), ask a lead if you should use a VM instead. If so follow the installation method [here](https://github.com/umrover/mrover-ros2/wiki/MacOS-VM-Setup). 
