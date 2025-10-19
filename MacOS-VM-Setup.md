@@ -1,4 +1,4 @@
-> [!INFO]
+> [!NOTE]
 > This installation requires at least 40GB of free space but allocating more is highly recommended.
 1. If you have a Mac with a silicon chip, download this arm server image from [here](https://cdimage.ubuntu.com/releases/jammy/release/)
 2. Install the UTM application [here](https://mac.getutm.app/). UTM will allow you to virtualize Ubuntu and essentially work out of a Ubuntu machine.
@@ -7,7 +7,7 @@
 5. Specify how much storage you want the machine to have(64GB is sufficient) and continue
 6. No shared directory is needed so continue. Then set the name of your VM and save. 
 7. Launch your new VM by clicking the play button and select 'Try or Install Ubuntu Server' 
-> [!INFO]
+> [!NOTE]
 > During this setup stage, you won't have a cursor because we are configuring a 'server' so to move around options use the arrow keys and to select and option press enter. 
 8. Select your preferred language, then continue without updating
 9. Until you reach profile configuration, select done for all the next steps(you will have to wait on the 'Ubuntu archive mirror configuration' step) and confirm destructive action on the storage configuration
@@ -16,10 +16,15 @@
 12. On the installation step, once finished, you will be prompted to reboot your machine. After selecting that option, close your VM and in UTM clear the iso
 <img width="1451" height="359" alt="Screenshot 2025-10-19 at 1 43 49 PM" src="https://github.com/user-attachments/assets/62796737-2130-474e-9306-26766cf5464c" />
 13. Launch the machine again and login.
+
 14. Run the following commands and restart your machine again
-`sudo systemctl set-default graphical.target
+
+```
+sudo systemctl set-default graphical.target
 sudo systemctl start graphical.target
 sudo apt update
 sudo apt upgrade
-sudo apt install ubuntu-desktop`
+sudo apt install ubuntu-desktop
+```
+
 15. Now follow the Ubuntu ROS installation steps [here](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS)
