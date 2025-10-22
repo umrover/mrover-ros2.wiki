@@ -27,4 +27,6 @@ sudo apt upgrade
 sudo apt install ubuntu-desktop
 ```
 
-15. Now follow the Ubuntu ROS installation steps [here](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS)
+15. Run `sudo reboot` and sign into your VM.
+
+16. Now follow the Ubuntu ROS installation steps [here](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS)
