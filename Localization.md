@@ -309,6 +309,7 @@ To get a globally accurate estimate of the rover's pose, we use an EKF that fuse
 
 Kalman Filters and Sensor Fusion:
 
+https://www.youtube.com/watch?v=CaCcOwJPytQ&list=PLX2gX-ftPVXU3oUFNATxGXY90AULiqnWT
 https://www.youtube.com/watch?v=HCd-leV8OkU <br>
 https://www.youtube.com/watch?v=qCZ2UTgLM_g <br>
 https://www.youtube.com/watch?v=DbE4PMgqp3s <br>
