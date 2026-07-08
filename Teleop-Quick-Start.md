@@ -1,19 +1,13 @@
 ## Additional resources: [Vue](Vue-Introduction), [Bootstrap](Bootstrap-Introduction)
 
-Once you have completed the installation from the [Install ROS](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS) page, checkout the teleop branch by doing
+Once you have completed the installation from the [Install ROS](https://github.com/umrover/mrover-ros2/wiki/2.-Install-ROS) page, checkout the main branch by doing
 
 ```bash
-git checkout teleop
+git switch main
 ```
 
-This is the main teleop branch. Features will be developed checked out from and merged into this branch. In the mrover home directory, run the following commands:
+Features are developed on branches switched to from `main` and merged back via pull request. In the mrover home directory, run the following command:
 
-```bash
-./build.sh
-./ansible.sh build.yml
-./ansible.sh teleop.yml
-```
-then
 ```
 ./build.sh
 ```
@@ -22,11 +16,11 @@ This will install bun, our javascript runtime, and other packages required for t
 
 For any errors you might encounter, check out [Teleop FAQ](Teleop-FAQ) for fixes and questions. 
 
-Make sure to set up your editor. We recommend VSCode, as does most of the EECS classes you will take. Be sure to install the Python, Vue, Bootstrap Intellisense, and Prettier extensions, then enable Auto Save. 
+Make sure to set up your editor. We recommend VSCode, as does most of the EECS classes you will take. Be sure to install the Python, Vue, Tailwind Intellisense, and Prettier extensions, then enable Auto Save. 
 
 Prettier will help you format your code every time you save (Ctrl-S). 
 
-Bootstrap Intellisense will help you autocomplete css classes for faster development. Hover over a class, and it will show you the underlying css for that class. 
+Tailwind Intellisense will help you autocomplete CSS classes for faster development. Hover over a class, and it will show you the underlying CSS for that class. 
 
 Now, you should head to and complete the [teleop starter project](https://github.com/umrover/mrover-ros2/wiki/Teleop-Starter-Project). 
 
@@ -93,7 +87,7 @@ Open it in your editor, replace ```SERVICE_TYPE``` and ```SERVICE_NAME``` for th
 
 For an introduction on Vue, click [here](Vue-Introduction)
 
-For an introduction on Bootstrap, click [here](Bootstrap-Introduction)
+For an introduction on Tailwind, click [here](Tailwind-Introduction)
 
 For more info on ROS commands, check out [this](https://roboticsbackend.com/ros2-topic-cmd-line-tool-debug-ros2-topics-from-the-terminal)
 
