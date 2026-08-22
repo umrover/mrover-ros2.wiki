@@ -25,6 +25,7 @@ For perception, you will write a ROS node that uses camera data to detect ArUco 
 
 ### Outputs
 - Custom message published to `tag` topic with:
+    - Tag ID
     - Tag center location in camera space
     - An approximation for rover to tag distance
 
