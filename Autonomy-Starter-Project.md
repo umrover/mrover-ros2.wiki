@@ -46,19 +46,20 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 
 ### Subscribing to Sensor Data
 
-You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rclpy.Subscriber` objects. The python syntax for creating a subscriber looks like this:
-```py
-self.create_subscription(msg_type, topic_name, callback_function, buffer_size)
+You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to initialize the two `rclcpp::Subscription` objects defined in the .hpp file. The c++ syntax for creating a subscriber with a callback looks like this:
+```subscriberName = create_subscription<messageType>("topicName", bufferSize, [this](messageType::ConstSharedPtr const& msg) {
+            callbackFunction(msg);
+        });
 ```
-What this effectively does is tell ROS that your node should listen to, or "subscribe" to a ros topic `topic_name` that carries `msg_type` messages, and whenever you receive one, `callback_function` should be called. The callback function headers for `gps_callback` and `imu_callback` have already been provided for you, so make sure to use them when creating the subscribers.
+What this effectively does is tell ROS that your node should listen to, or "subscribe" to a ros topic `topicName` that carries `messageType` messages, and whenever you receive one, the code inside the curly braces will be executed, so `callbackFunction` should be called. The callback function headers for `gpsCallback` and `imuCallback` have already been provided for you, so make sure to use them when creating the subscribers.
 
-In your callback functions, all you should do for now is print out the data you're receiving (which comes in the form of the `msg` argument to the function), that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html) on writing a Publisher/Subscriber Node.
+In your callback functions, all you should do for now is print out the data you're receiving (which comes in the form of the `msg` argument to the function), that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html) on writing a Publisher/Subscriber Node.
 
 ### Adding your node to the launch file
 In order to run your node along with the rest of the starter project, you will need to add it to the starter project launch file. Open `starter_project.launch.py` in the launch folder and uncomment the line declaring a node in the localization section. Notice the syntax for launching a node:
 ```py
 ...
-localization_node = Node(package="mrover", executable="localization.py", name="localization")
+localization_node = Node(package="mrover", executable="starter_project_localization", name="localization")
 ...
 return LaunchDescription(
      [
@@ -67,7 +68,7 @@ return LaunchDescription(
      ]
 )
 ```
-As you can see, we are launching a node that we have named "localization", is from the mrover package, and has an executable `localization.py` which is what will actually get run.
+As you can see, we are launching a node that we have named "localization", is from the mrover package, and has an executable `starter_project_localization` which is what will actually get run.
 
 Once this line is uncommented, you should be able to launch the file with
 ```bash
@@ -75,7 +76,7 @@ ros2 launch mrover starter_project.launch.py
 ```
 
 
-### Linearize GPS coordinates into euclidean coordinates
+### Linearize GPS coordinates into euclidean coordinates (TODO REMOVE/REPLACE)
 Now that you have your data, you need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates in meters. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
 
 ![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
