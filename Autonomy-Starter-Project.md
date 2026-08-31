@@ -47,7 +47,8 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 ### Subscribing to Sensor Data
 
 You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to initialize the two `rclcpp::Subscription` objects defined in the .hpp file. The c++ syntax for creating a subscriber with a callback looks like this:
-```subscriberName = create_subscription<messageType>("topicName", bufferSize, [this](messageType::ConstSharedPtr const& msg) {
+``` 
+subscriberName = create_subscription<messageType>("topicName", bufferSize, [this](messageType::ConstSharedPtr const& msg) {
             callbackFunction(msg);
         });
 ```
